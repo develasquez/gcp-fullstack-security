@@ -37,6 +37,14 @@ gcp-fullstack-security/
 ├── checklists/                                     # Executable Go/No-Go and Incident Response checklists
 │   ├── pre-deploy-security-gate.md
 │   └── incident-containment-rotation.md
+├── docs/
+│   └── architecture/                               # High-res PNG + versioned HTML architecture & validation diagrams
+│       ├── 00-reference-architecture-overview.{html,png}
+│       ├── 01-edge-perimeter-iap-waf.{html,png}
+│       ├── 02-iam-secrets-kms-ai.{html,png}
+│       ├── 03-gke-antilolt-data-layer.{html,png}
+│       ├── 04-cicd-gates-forensics-ir.{html,png}
+│       └── icons/                                  # Official Google Cloud SVG icons used by the diagrams
 ├── templates/                                      # Ready-to-copy hardened configuration templates
 │   ├── secure-gitignore-gcp
 │   ├── secure-dockerfile.{node,python,go,java,rust,dotnet}
@@ -53,11 +61,83 @@ gcp-fullstack-security/
 
 ---
 
-## 2. Subcommand Reference (Modular Targeted Analysis)
+## 2. Visual Reference Architectures & Validation Map
+
+The diagrams below illustrate the **Zero-Trust GCP Reference Architecture** and map every single component to the exact **Invariants (`I-01`..`I-15`)** and **subcommands** (`gcp-sec.sh <subcommand>`) that validate and harden that control. All diagrams are versioned as editable HTML with official Google Cloud SVG icons in [`docs/architecture/`](./docs/architecture/).
+
+### 2.1 Master Reference Architecture — End-to-End Validation Map
+
+Shows the full multi-project GCP trust boundary topology (`prod-app-core` vs `sec-ops-audit` vs isolated `sandbox-ai-labs`), tracing requests from Internet/CI/CD through Edge WAF/IAP, polyglot Cloud Run & GKE runtimes, IAM/Secret Manager/KMS, private databases, Vertex AI (ADC), and immutable audit logging.
+
+![Reference Architecture — GCP Full-Stack Zero-Trust & Validation Map](./docs/architecture/00-reference-architecture-overview.png)
+
+| Architectural Layer | Reference Security Controls | Validated By (`gcp-sec.sh`) | Invariants |
+|---|---|---|---|
+| **Supply Chain & CI/CD** | Private Git repos, WIF OIDC (0 JSON keys), Cloud Build Private Pool, signed `@sha256` distroless images | `scan-repo`, `scan-iac`, `gate` | `I-13`, `I-15` |
+| **Edge, WAF & IAP** | Global HTTPS LB, Cloud Armor (OWASP CRS + `/admin` 403 + anti-fuzzer), IAP ES256, `ingress=internal-and-lb` | `probe-edge`, `audit-perimeter` | `I-04`, `I-08`, `I-14` |
+| **Polyglot Compute & GKE** | Internal-only Cloud Run, Private GKE (`publicCIDRs=false`), Binary Authorization + Anti-LOTL VAP + NetPols | `scan-appsec`, `audit-gke` | `I-05`, `I-06`..`I-10` |
+| **IAM, Secrets, Data & AI** | Dedicated SAs (0 default SA), per-secret IAM, KMS AAD, Private Cloud SQL (`pgaudit`/mTLS), Vertex AI ADC | `audit-iam`, `scan-secrets`, `audit-data` | `I-02`, `I-03`, `I-09`, `I-11`, `I-12` |
+| **Isolated Sandbox & SecOps** | Zero-peering `sandbox-ai-labs` (gVisor, 0 IAM roles, SSRF block) + `sec-ops-audit` WORM logs, SIEM & IR | `forensics`, `ir`, `report` | `I-01`, `I-10`, `I-15` |
+
+---
+
+### 2.2 Area 1 — Edge Perimeter, IAP + Envoy Forwarding, WAF & Admin Plane Isolation
+
+**Reference Scenario:** Defending a public SaaS + internal admin portal against automated fuzzers (`ffuf`, `/.env`), direct `*.run.app` bypasses, IAP header spoofing across internal Cloud Run hops, HTTP downgrade redirects behind HTTPS LBs, and exposed Keycloak/Kong/Actuator admin endpoints.
+
+![Area 1 — Edge Perimeter, IAP + Envoy Forwarding, WAF & Admin Isolation](./docs/architecture/01-edge-perimeter-iap-waf.png)
+
+- **How the skill validates it:**
+  - `gcp-sec.sh probe-edge --url https://<host> --run-url https://<svc>.a.run.app` -> verifies `403` on `/admin/`, `/.env`, `/.git/config`, and `ffuf` UA; verifies `404`/`403` on direct `*.run.app`; checks HSTS, XCTO, and HTTP->HTTPS redirect.
+  - `gcp-sec.sh audit-perimeter --project <ID>` -> checks Cloud Run `ingress`, `allUsers`/`allAuthenticatedUsers`, `--max-instances`, LB IAP/WAF policies, VPC firewall `0.0.0.0/0` open ports, and legacy `*.uc.gateway.dev` gateways.
+  - `gcp-sec.sh scan-appsec` & `scan-iac` -> detects 1-click/demo login backdoors, `JWT_SECRET` fallbacks, `optionalAuthenticate`, unsigned `x-goog-authenticated-user-*`, missing `absolute_redirect off;` in Nginx, and exposed `/admin` or `/actuator/env`.
+
+---
+
+### 2.3 Area 2 — IAM Least Privilege, Multi-Tenant Secrets/KMS, Vertex AI & Safe Sandbox
+
+**Reference Scenario:** Eliminating blast radius from default Compute SAs (`roles/editor` + `tokenCreator`), preventing plaintext secret exfiltration (`?reveal=true`, `process.env[var]` fallback), enforcing AES-256-GCM + tenant AAD encryption, using Vertex AI via ADC instead of static API keys, and isolating untrusted code execution from `prod-app-core`.
+
+![Area 2 — IAM Least Privilege, Multi-Tenant Secrets/KMS, Vertex AI & Safe Sandbox](./docs/architecture/02-iam-secrets-kms-ai.png)
+
+- **How the skill validates it:**
+  - `gcp-sec.sh audit-iam --project <ID>` -> detects default SAs with dangerous roles, project-wide `secretAccessor`/`tokenCreator`/`serviceAccountKeyAdmin`/`securityAdmin`/`projectIamAdmin`, static SA JSON keys, and unrestricted or static LLM API keys.
+  - `gcp-sec.sh scan-secrets <repo>` -> catches hardcoded keys (GCP, AWS, Stripe, GitHub, OpenAI, Anthropic, Slack, SendGrid, DB URIs, PEM, SA JSON), `.env`/`.tfstate`, `?reveal=true`/`?decrypt=true`, and dynamic host env lookups across all 6 runtimes.
+  - `gcp-sec.sh scan-appsec <repo>` -> blocks `node:vm`/`vm2`, `${secret:*}` in LLM system prompts, and unvalidated SSRF URLs targeting `169.254.169.254`.
+
+---
+
+### 2.4 Area 3 — GKE Private Control Plane, 4-Layer Anti-LOTL & Private Data Tier
+
+**Reference Scenario:** Preventing lateral movement from Cloud Run/GCP public egress into GKE (`gcpPublicCidrsAccessEnabled=false` via Cloud Build Private Worker Pool), neutralizing Living-off-the-Land (LOTL) database dumps using first-party images and `kubectl logs`, and hardening Cloud SQL, Memorystore Redis, and GCS inside a private VPC.
+
+![Area 3 — GKE Private Control Plane, 4-Layer Anti-LOTL & Private Data Tier](./docs/architecture/03-gke-antilolt-data-layer.png)
+
+- **How the skill validates it:**
+  - `gcp-sec.sh audit-gke --project <ID>` -> audits Master Authorized Networks, `gcpPublicCidrsAccessEnabled`, Binary Authorization, Dataplane V2/NetworkPolicies, Workload Identity, Shielded Nodes, and Node Pool SAs.
+  - `gcp-sec.sh audit-data --project <ID>` -> verifies Cloud SQL `ipv4Enabled=false`, zero `0.0.0.0/0` authorized networks, enforced TLS/mTLS, `cloudsql.enable_pgaudit=on`, `log_connections=on`, automated backups, deletion protection, and GCS UBLA + `publicAccessPrevention: enforced`.
+  - `gcp-sec.sh scan-iac <repo>` -> catches `privileged: true`, `hostNetwork`, `runAsUser: 0`, `cluster-admin`, `pods/exec`, mutable `:latest` Dockerfiles, and insecure Terraform SQL/GKE settings.
+
+---
+
+### 2.5 Area 4 — DevSecOps Supply Chain Gates, Zero-Drift Rollout & Mandiant IR Forensics
+
+**Reference Scenario:** Enforcing pre-push polyglot static gates, keyless GitHub Actions WIF, Build SA != Deploy SA separation, Go/No-Go pre-deploy gating, 100% zero-drift rollout verification, immutable WORM audit logs in a separate security project, 11 high-fidelity SIEM alerts, and 6-phase Mandiant Incident Response with automated Delta posture reporting.
+
+![Area 4 — DevSecOps Supply Chain Gates, Zero-Drift Rollout & Mandiant IR Forensics](./docs/architecture/04-cicd-gates-forensics-ir.png)
+
+- **How the skill validates it:**
+  - `gcp-sec.sh gate --path <repo> --project <ID>` -> executes `scan-repo --fail-on-critical` + `audit-gcp` and fails CI (exit code `2`) on any CRITICAL finding.
+  - `gcp-sec.sh forensics --project <ID> --days 14` -> executes 6 read-only Mandiant Cloud Logging threat-hunting queries (`credentials`/`secrets`/`sandbox`, GKE `pods.exec`/`pods.create`, `GenerateAccessToken`, `SetIamPolicy`/key creation, Secret Manager access, and off-GCP external IPs using Service Accounts).
+  - `gcp-sec.sh ir` & `report` -> drives immediate read-only containment triage and compiles evidence for the TLP:AMBER Markdown Security Posture & 4-Wave Zero-Downtime Resolution Report.
+
+---
+
+## 3. Subcommand Reference (Modular Targeted Analysis)
 
 All analyses can be executed independently through the unified CLI (`scripts/gcp-sec.sh`) or invoked by name through an AI agent (e.g., *"`gcp-fullstack-security audit-iam` on `<PROJECT_ID>`"*).
 
-### 2.1 Complete Subcommand Matrix
+### 3.1 Complete Subcommand Matrix
 
 | Group | Subcommand | Scope / What It Runs | Exact CLI Command | Exit Codes |
 |---|---|---|---|---|
@@ -76,7 +156,7 @@ All analyses can be executed independently through the unified CLI (`scripts/gcp
 | **Workflow** | `report` | Collects static + live GCP evidence bundle and points to the reporting protocol & template for authoring `docs/security/security-posture-YYYY-MM-DD.md` | `bash scripts/gcp-sec.sh report [--path <repo>] [--project <ID>]` | `0` completed |
 | **Workflow** | `ir` | Immediate read-only Incident Response triage combining `audit-gcp` + `forensics` + IR containment checklist | `bash scripts/gcp-sec.sh ir --project <ID> [--days 14]` | `0` completed |
 
-### 2.2 Common CLI Examples
+### 3.2 Common CLI Examples
 
 ```bash
 CLI="$HOME/.agents/skills/gcp-fullstack-security/scripts/gcp-sec.sh"
@@ -109,7 +189,7 @@ bash "$CLI" gate --path ./my-monorepo --project my-staging-project
 
 ---
 
-## 3. Detailed Catalog of Review Aspects (The 15 Invariants)
+## 4. Detailed Catalog of Review Aspects (The 15 Invariants)
 
 Every review aspect below documents **What is reviewed**, **Why it matters (attack chain / MITRE / OWASP)**, **How it is validated**, and **How to mitigate**.
 
@@ -360,7 +440,7 @@ Every review aspect below documents **What is reviewed**, **Why it matters (atta
 
 ---
 
-## 4. Automated Static Rules in `scripts/audit_repo_security.py`
+## 5. Automated Static Rules in `scripts/audit_repo_security.py`
 
 | Subcommand / `--scope` | Rule IDs | Severity | What It Detects | Direct Mitigation |
 |---|---|---|---|---|
@@ -371,7 +451,7 @@ Every review aspect below documents **What is reviewed**, **Why it matters (atta
 
 ---
 
-## 5. Live Read-Only GCP Checks in `scripts/audit_gcp_posture.sh`
+## 6. Live Read-Only GCP Checks in `scripts/audit_gcp_posture.sh`
 
 *(100% read-only execution; modifies zero GCP resources and exits with code `2` if any `CRITICAL` finding is detected.)*
 
@@ -384,7 +464,7 @@ Every review aspect below documents **What is reviewed**, **Why it matters (atta
 
 ---
 
-## 6. Security Posture Reporting Protocol
+## 7. Security Posture Reporting Protocol
 
 After any major security change—or whenever `gcp-sec.sh report` is requested—the skill requires generating a structured Markdown report (`docs/security/security-posture-YYYY-MM-DD.md`) based on [`templates/security-posture-report-template.md`](./templates/security-posture-report-template.md) containing:
 

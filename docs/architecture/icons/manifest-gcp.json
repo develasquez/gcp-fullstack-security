@@ -1,0 +1,1746 @@
+[
+ {
+  "slug": "bigquery",
+  "product": "BigQuery",
+  "file": "bigquery.svg",
+  "source_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+  "source_path_in_zip": "Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+  "notes": "Current 2023+ \"Unique Icons\" set (core-products-icons.zip), 512px multicolor."
+ },
+ {
+  "slug": "datastream",
+  "product": "Datastream",
+  "file": "datastream.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "datastream/datastream.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-vpn",
+  "product": "Cloud VPN",
+  "file": "cloud-vpn.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_vpn/cloud_vpn.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "psc",
+  "product": "Private Service Connect",
+  "file": "psc.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "private_service_connect/private_service_connect.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon). Dedicated PSC icon exists; no VPC substitution needed."
+ },
+ {
+  "slug": "vpc",
+  "product": "Virtual Private Cloud",
+  "file": "vpc.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "virtual_private_cloud/virtual_private_cloud.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-router",
+  "product": "Cloud Router",
+  "file": "cloud-router.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_router/cloud_router.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-run",
+  "product": "Cloud Run",
+  "file": "cloud-run.svg",
+  "source_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+  "source_path_in_zip": "Unique Icons/Cloud Run/SVG/CloudRun-512-color-rgb.svg",
+  "notes": "Current 2023+ \"Unique Icons\" set (core-products-icons.zip), 512px multicolor."
+ },
+ {
+  "slug": "iap",
+  "product": "Identity-Aware Proxy",
+  "file": "iap.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "identity-aware_proxy/identity-aware_proxy.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "dataform",
+  "product": "Dataform (SUBSTITUTE: BigQuery icon)",
+  "file": "dataform.svg",
+  "source_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+  "source_path_in_zip": "Unique Icons/BigQuery/SVG/BigQuery-512-color.svg",
+  "notes": "SUBSTITUTION: no Dataform icon exists in either the current or legacy official sets. Using the current BigQuery icon because Dataform is now part of BigQuery (BigQuery Studio / BigQuery pipelines)."
+ },
+ {
+  "slug": "bq-data-transfer",
+  "product": "BigQuery Data Transfer Service (probable match: legacy \"Data Transfer\")",
+  "file": "bq-data-transfer.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "data_transfer/data_transfer.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon). No icon explicitly named \"BigQuery Data Transfer Service\"; the legacy set has \"data_transfer\" (cloud + arrow) distinct from \"transfer\" (Storage Transfer Service). Mapping to BQ DTS is a best guess, not confirmed by Google."
+ },
+ {
+  "slug": "vertex-ai",
+  "product": "Vertex AI",
+  "file": "vertex-ai.svg",
+  "source_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+  "source_path_in_zip": "Unique Icons/Vertex AI/SVG/VertexAI-512-color.svg",
+  "notes": "Current 2023+ \"Unique Icons\" set (core-products-icons.zip), 512px multicolor."
+ },
+ {
+  "slug": "iam",
+  "product": "Identity and Access Management",
+  "file": "iam.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "identity_and_access_management/identity_and_access_management.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "secret-manager",
+  "product": "Secret Manager",
+  "file": "secret-manager.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "secret_manager/secret_manager.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-monitoring",
+  "product": "Cloud Monitoring",
+  "file": "cloud-monitoring.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_monitoring/cloud_monitoring.svg",
+  "notes": "Not in the current 2023+ core set (it only has 19 products); taken from Google's official \"legacy console icons\" ZIP on the same page (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "google-cloud",
+  "product": "Google Cloud logo",
+  "file": "google-cloud.svg",
+  "source_url": "https://www.gstatic.com/cgc/google-cloud-logo-fullcolor.svg",
+  "source_path_in_zip": null,
+  "notes": "Official full-color Google Cloud logo lockup (mark + \"Google Cloud\" wordmark, 123x20) referenced from cloud.google.com/icons page header. Not a mark-only file."
+ },
+ {
+  "slug": "cloud-storage",
+  "product": "Cloud Storage",
+  "file": "cloud-storage.svg",
+  "source_url": "https://services.google.com/fh/files/misc/core-products-icons.zip",
+  "source_path_in_zip": "Unique Icons/Cloud Storage/SVG/Cloud_Storage-512-color.svg",
+  "notes": "Current 2023+ \"Unique Icons\" set (core-products-icons.zip), 512px multicolor."
+ },
+ {
+  "slug": "cloud-scheduler",
+  "product": "Cloud Scheduler",
+  "file": "cloud-scheduler.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_scheduler/cloud_scheduler.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "workflows",
+  "product": "Workflows",
+  "file": "workflows.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "workflows/workflows.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-logging",
+  "product": "Cloud Logging",
+  "file": "cloud-logging.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_logging/cloud_logging.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "cloud-nat",
+  "product": "Cloud NAT",
+  "file": "cloud-nat.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "cloud_nat/cloud_nat.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "compute-engine",
+  "product": "Compute Engine",
+  "file": "compute-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "compute_engine/compute_engine.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "artifact-registry",
+  "product": "Artifact Registry",
+  "file": "artifact-registry.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "artifact_registry/artifact_registry.svg",
+  "notes": "Not in the current 2023+ core set; taken from Google's official \"legacy console icons\" ZIP (24px, blue-palette product icon)."
+ },
+ {
+  "slug": "ai-platform-unified",
+  "product": "AI Platform Unified",
+  "file": "ai-platform-unified.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AI-Platform-Unified.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "ai-platform",
+  "product": "AI Platform",
+  "file": "ai-platform.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AI-Platform.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "api-analytics",
+  "product": "API Analytics",
+  "file": "api-analytics.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "API-Analytics.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "api-monetization",
+  "product": "API Monetization",
+  "file": "api-monetization.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "API-Monetization.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "api",
+  "product": "API",
+  "file": "api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "access-context-manager",
+  "product": "Access Context Manager",
+  "file": "access-context-manager.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Access-Context-Manager.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "analytics-hub",
+  "product": "Analytics Hub",
+  "file": "analytics-hub.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Analytics-Hub.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "anthos-config-management",
+  "product": "Anthos Config Management",
+  "file": "anthos-config-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Anthos-Config-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "anthos-service-mesh",
+  "product": "Anthos Service Mesh",
+  "file": "anthos-service-mesh.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Anthos-Service-Mesh.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "anthos",
+  "product": "Anthos",
+  "file": "anthos.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Anthos.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "apigee-api-platform",
+  "product": "Apigee API Platform",
+  "file": "apigee-api-platform.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Apigee-API-Platform.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "apigee-sense",
+  "product": "Apigee Sense",
+  "file": "apigee-sense.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Apigee-Sense.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "app-engine",
+  "product": "App Engine",
+  "file": "app-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "App-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "asset-inventory",
+  "product": "Asset Inventory",
+  "file": "asset-inventory.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Asset-Inventory.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "assured-workloads",
+  "product": "Assured Workloads",
+  "file": "assured-workloads.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Assured-Workloads.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl-natural-language",
+  "product": "AutoML Natural Language",
+  "file": "automl-natural-language.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML-Natural-Language.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl-tables",
+  "product": "AutoML Tables",
+  "file": "automl-tables.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML-Tables.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl-translation",
+  "product": "AutoML Translation",
+  "file": "automl-translation.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML-Translation.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl-video-intelligence",
+  "product": "AutoML Video Intelligence",
+  "file": "automl-video-intelligence.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML-Video-Intelligence.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl-vision",
+  "product": "AutoML Vision",
+  "file": "automl-vision.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML-Vision.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "automl",
+  "product": "AutoML",
+  "file": "automl.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "AutoML.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "bare-metal-solutions",
+  "product": "Bare Metal Solutions",
+  "file": "bare-metal-solutions.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Bare-Metal-Solutions.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "batch",
+  "product": "Batch",
+  "file": "batch.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Batch.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "beyondcorp",
+  "product": "Beyondcorp",
+  "file": "beyondcorp.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Beyondcorp.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "bigtable",
+  "product": "Bigtable",
+  "file": "bigtable.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Bigtable.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "billing",
+  "product": "Billing",
+  "file": "billing.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Billing.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "binary-authorization",
+  "product": "Binary Authorization",
+  "file": "binary-authorization.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Binary-Authorization.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "catalog",
+  "product": "Catalog",
+  "file": "catalog.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Catalog.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "certificate-authority-service",
+  "product": "Certificate Authority Service",
+  "file": "certificate-authority-service.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Certificate-Authority-Service.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "certificate-manager",
+  "product": "Certificate Manager",
+  "file": "certificate-manager.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Certificate-Manager.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-api-gateway",
+  "product": "Cloud API Gateway",
+  "file": "cloud-api-gateway.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-API-Gateway.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-apis",
+  "product": "Cloud APIs",
+  "file": "cloud-apis.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-APIs.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-armor",
+  "product": "Cloud Armor",
+  "file": "cloud-armor.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Armor.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-asset-inventory",
+  "product": "Cloud Asset Inventory",
+  "file": "cloud-asset-inventory.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Asset-Inventory.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-audit-logs",
+  "product": "Cloud Audit Logs",
+  "file": "cloud-audit-logs.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Audit-Logs.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-build",
+  "product": "Cloud Build",
+  "file": "cloud-build.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Build.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-cdn",
+  "product": "Cloud CDN",
+  "file": "cloud-cdn.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-CDN.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-code",
+  "product": "Cloud Code",
+  "file": "cloud-code.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Code.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-composer",
+  "product": "Cloud Composer",
+  "file": "cloud-composer.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Composer.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-dns",
+  "product": "Cloud DNS",
+  "file": "cloud-dns.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-DNS.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-data-fusion",
+  "product": "Cloud Data Fusion",
+  "file": "cloud-data-fusion.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Data-Fusion.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-deploy",
+  "product": "Cloud Deploy",
+  "file": "cloud-deploy.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Deploy.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-deployment-manager",
+  "product": "Cloud Deployment Manager",
+  "file": "cloud-deployment-manager.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Deployment-Manager.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-domains",
+  "product": "Cloud Domains",
+  "file": "cloud-domains.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Domains.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-ekm",
+  "product": "Cloud EKM",
+  "file": "cloud-ekm.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-EKM.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-endpoints",
+  "product": "Cloud Endpoints",
+  "file": "cloud-endpoints.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Endpoints.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-external-ip-addresses",
+  "product": "Cloud External IP Addresses",
+  "file": "cloud-external-ip-addresses.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-External-IP-Addresses.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-firewall-rules",
+  "product": "Cloud Firewall Rules",
+  "file": "cloud-firewall-rules.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Firewall-Rules.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-for-marketing",
+  "product": "Cloud For Marketing",
+  "file": "cloud-for-marketing.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-For-Marketing.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-functions",
+  "product": "Cloud Functions",
+  "file": "cloud-functions.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Functions.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-gpu",
+  "product": "Cloud GPU",
+  "file": "cloud-gpu.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-GPU.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-generic",
+  "product": "Cloud Generic",
+  "file": "cloud-generic.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Generic.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-hsm",
+  "product": "Cloud HSM",
+  "file": "cloud-hsm.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-HSM.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-healthcare-api",
+  "product": "Cloud Healthcare API",
+  "file": "cloud-healthcare-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Healthcare-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-healthcare-marketplace",
+  "product": "Cloud Healthcare Marketplace",
+  "file": "cloud-healthcare-marketplace.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Healthcare-Marketplace.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-ids",
+  "product": "Cloud IDS",
+  "file": "cloud-ids.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-IDS.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-inference-api",
+  "product": "Cloud Inference API",
+  "file": "cloud-inference-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Inference-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-interconnect",
+  "product": "Cloud Interconnect",
+  "file": "cloud-interconnect.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Interconnect.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-jobs-api",
+  "product": "Cloud Jobs API",
+  "file": "cloud-jobs-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Jobs-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-load-balancing",
+  "product": "Cloud Load Balancing",
+  "file": "cloud-load-balancing.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Load-Balancing.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-media-edge",
+  "product": "Cloud Media Edge",
+  "file": "cloud-media-edge.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Media-Edge.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-natural-language-api",
+  "product": "Cloud Natural Language API",
+  "file": "cloud-natural-language-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Natural-Language-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-network",
+  "product": "Cloud Network",
+  "file": "cloud-network.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Network.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-ops",
+  "product": "Cloud Ops",
+  "file": "cloud-ops.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Ops.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-optimization-ai-fleet-routing-api",
+  "product": "Cloud Optimization AI   Fleet Routing API",
+  "file": "cloud-optimization-ai-fleet-routing-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Optimization-AI---Fleet-Routing-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-optimization-ai",
+  "product": "Cloud Optimization AI",
+  "file": "cloud-optimization-ai.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Optimization-AI.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-routes",
+  "product": "Cloud Routes",
+  "file": "cloud-routes.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Routes.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-run-for-anthos",
+  "product": "Cloud Run For Anthos",
+  "file": "cloud-run-for-anthos.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Run-For-Anthos.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-sql",
+  "product": "Cloud SQL",
+  "file": "cloud-sql.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-SQL.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-security-scanner",
+  "product": "Cloud Security Scanner",
+  "file": "cloud-security-scanner.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Security-Scanner.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-shell",
+  "product": "Cloud Shell",
+  "file": "cloud-shell.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Shell.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-spanner",
+  "product": "Cloud Spanner",
+  "file": "cloud-spanner.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Spanner.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-tpu",
+  "product": "Cloud TPU",
+  "file": "cloud-tpu.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-TPU.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-tasks",
+  "product": "Cloud Tasks",
+  "file": "cloud-tasks.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Tasks.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-test-lab",
+  "product": "Cloud Test Lab",
+  "file": "cloud-test-lab.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Test-Lab.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-translation-api",
+  "product": "Cloud Translation API",
+  "file": "cloud-translation-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Translation-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "cloud-vision-api",
+  "product": "Cloud Vision API",
+  "file": "cloud-vision-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Cloud-Vision-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "configuration-management",
+  "product": "Configuration Management",
+  "file": "configuration-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Configuration-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "connectivity-test",
+  "product": "Connectivity Test",
+  "file": "connectivity-test.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Connectivity-Test.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "connectors",
+  "product": "Connectors",
+  "file": "connectors.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Connectors.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "contact-center-ai",
+  "product": "Contact Center AI",
+  "file": "contact-center-ai.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Contact-Center-AI.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "container-optimized-os",
+  "product": "Container Optimized OS",
+  "file": "container-optimized-os.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Container-Optimized-OS.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "container-registry",
+  "product": "Container Registry",
+  "file": "container-registry.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Container-Registry.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-catalog",
+  "product": "Data Catalog",
+  "file": "data-catalog.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Catalog.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-labeling",
+  "product": "Data Labeling",
+  "file": "data-labeling.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Labeling.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-layers",
+  "product": "Data Layers",
+  "file": "data-layers.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Layers.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-loss-prevention-api",
+  "product": "Data Loss Prevention API",
+  "file": "data-loss-prevention-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Loss-Prevention-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-qna",
+  "product": "Data QnA",
+  "file": "data-qna.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-QnA.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-studio",
+  "product": "Data Studio",
+  "file": "data-studio.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Studio.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "data-transfer",
+  "product": "Data Transfer",
+  "file": "data-transfer.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Data-Transfer.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "database-migration-service",
+  "product": "Database Migration Service",
+  "file": "database-migration-service.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Database-Migration-Service.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dataflow",
+  "product": "Dataflow",
+  "file": "dataflow.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dataflow.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "datalab",
+  "product": "Datalab",
+  "file": "datalab.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Datalab.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dataplex",
+  "product": "Dataplex",
+  "file": "dataplex.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dataplex.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "datapol",
+  "product": "Datapol",
+  "file": "datapol.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Datapol.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dataprep",
+  "product": "Dataprep",
+  "file": "dataprep.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dataprep.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dataproc-metastore",
+  "product": "Dataproc Metastore",
+  "file": "dataproc-metastore.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dataproc-Metastore.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dataproc",
+  "product": "Dataproc",
+  "file": "dataproc.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dataproc.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "datashare",
+  "product": "Datashare",
+  "file": "datashare.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Datashare.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "datastore",
+  "product": "Datastore",
+  "file": "datastore.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Datastore.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "debugger",
+  "product": "Debugger",
+  "file": "debugger.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Debugger.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "developer-portal",
+  "product": "Developer Portal",
+  "file": "developer-portal.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Developer-Portal.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dialogflow-cx",
+  "product": "Dialogflow CX",
+  "file": "dialogflow-cx.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dialogflow-CX.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dialogflow-insights",
+  "product": "Dialogflow Insights",
+  "file": "dialogflow-insights.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dialogflow-Insights.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "dialogflow",
+  "product": "Dialogflow",
+  "file": "dialogflow.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Dialogflow.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "document-ai",
+  "product": "Document AI",
+  "file": "document-ai.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Document-AI.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "early-access-center",
+  "product": "Early Access Center",
+  "file": "early-access-center.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Early-Access-Center.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "error-reporting",
+  "product": "Error Reporting",
+  "file": "error-reporting.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Error-Reporting.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "eventarc",
+  "product": "Eventarc",
+  "file": "eventarc.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Eventarc.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "filestore",
+  "product": "Filestore",
+  "file": "filestore.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Filestore.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "financial-services-marketplace",
+  "product": "Financial Services Marketplace",
+  "file": "financial-services-marketplace.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Financial-Services-Marketplace.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "firestore",
+  "product": "Firestore",
+  "file": "firestore.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Firestore.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "fleet-engine",
+  "product": "Fleet Engine",
+  "file": "fleet-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Fleet-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "free-trial",
+  "product": "Free Trial",
+  "file": "free-trial.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Free-Trial.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "gce-systems-management",
+  "product": "GCE Systems Management",
+  "file": "gce-systems-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "GCE-Systems-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "gke-on-prem",
+  "product": "GKE On prem",
+  "file": "gke-on-prem.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "GKE-On-prem.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "game-servers",
+  "product": "Game Servers",
+  "file": "game-servers.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Game-Servers.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "genomics",
+  "product": "Genomics",
+  "file": "genomics.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Genomics.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "google-cloud-marketplace",
+  "product": "Google Cloud Marketplace",
+  "file": "google-cloud-marketplace.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Google-Cloud-Marketplace.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "google-kubernetes-engine",
+  "product": "Google Kubernetes Engine",
+  "file": "google-kubernetes-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Google-Kubernetes-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "google-maps-platform",
+  "product": "Google Maps Platform",
+  "file": "google-maps-platform.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Google-Maps-Platform.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "healthcare-nlp-api",
+  "product": "Healthcare NLP API",
+  "file": "healthcare-nlp-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Healthcare-NLP-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "home",
+  "product": "Home",
+  "file": "home.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Home.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "identity-and-access-management",
+  "product": "Identity And Access Management",
+  "file": "identity-and-access-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Identity-And-Access-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "identity-aware-proxy",
+  "product": "Identity Aware Proxy",
+  "file": "identity-aware-proxy.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Identity-Aware-Proxy.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "identity-platform",
+  "product": "Identity Platform",
+  "file": "identity-platform.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Identity-Platform.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "iot-core",
+  "product": "Iot Core",
+  "file": "iot-core.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Iot-Core.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "iot-edge",
+  "product": "Iot Edge",
+  "file": "iot-edge.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Iot-Edge.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "key-access-justifications",
+  "product": "Key Access Justifications",
+  "file": "key-access-justifications.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Key-Access-Justifications.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "key-management-service",
+  "product": "Key Management Service",
+  "file": "key-management-service.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Key-Management-Service.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "kuberun",
+  "product": "Kuberun",
+  "file": "kuberun.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Kuberun.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "launcher",
+  "product": "Launcher",
+  "file": "launcher.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Launcher.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "local-ssd",
+  "product": "Local SSD",
+  "file": "local-ssd.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Local-SSD.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "looker",
+  "product": "Looker",
+  "file": "looker.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Looker.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "managed-service-for-microsoft-active-directory",
+  "product": "Managed Service For Microsoft Active Directory",
+  "file": "managed-service-for-microsoft-active-directory.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Managed-Service-For-Microsoft-Active-Directory.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "media-translation-api",
+  "product": "Media Translation API",
+  "file": "media-translation-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Media-Translation-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "memorystore",
+  "product": "Memorystore",
+  "file": "memorystore.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Memorystore.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "migrate-for-anthos",
+  "product": "Migrate For Anthos",
+  "file": "migrate-for-anthos.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Migrate-For-Anthos.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "migrate-for-compute-engine",
+  "product": "Migrate For Compute Engine",
+  "file": "migrate-for-compute-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Migrate-For-Compute-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "my-cloud",
+  "product": "My Cloud",
+  "file": "my-cloud.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "My-Cloud.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "network-connectivity-center",
+  "product": "Network Connectivity Center",
+  "file": "network-connectivity-center.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Network-Connectivity-Center.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "network-intelligence-center",
+  "product": "Network Intelligence Center",
+  "file": "network-intelligence-center.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Network-Intelligence-Center.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "network-security",
+  "product": "Network Security",
+  "file": "network-security.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Network-Security.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "network-tiers",
+  "product": "Network Tiers",
+  "file": "network-tiers.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Network-Tiers.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "network-topology",
+  "product": "Network Topology",
+  "file": "network-topology.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Network-Topology.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "os-configuration-management",
+  "product": "OS Configuration Management",
+  "file": "os-configuration-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "OS-Configuration-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "os-inventory-management",
+  "product": "OS Inventory Management",
+  "file": "os-inventory-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "OS-Inventory-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "os-patch-management",
+  "product": "OS Patch Management",
+  "file": "os-patch-management.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "OS-Patch-Management.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "onboarding",
+  "product": "Onboarding",
+  "file": "onboarding.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Onboarding.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "partner-interconnect",
+  "product": "Partner Interconnect",
+  "file": "partner-interconnect.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Partner-Interconnect.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "partner-portal",
+  "product": "Partner Portal",
+  "file": "partner-portal.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Partner-Portal.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "performance-dashboard",
+  "product": "Performance Dashboard",
+  "file": "performance-dashboard.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Performance-Dashboard.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "permissions",
+  "product": "Permissions",
+  "file": "permissions.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Permissions.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "persistent-disk",
+  "product": "Persistent Disk",
+  "file": "persistent-disk.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Persistent-Disk.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "phishing-protection",
+  "product": "Phishing Protection",
+  "file": "phishing-protection.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Phishing-Protection.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "policy-analyzer",
+  "product": "Policy Analyzer",
+  "file": "policy-analyzer.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Policy-Analyzer.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "premium-network-tier",
+  "product": "Premium Network Tier",
+  "file": "premium-network-tier.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Premium-Network-Tier.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "private-connectivity",
+  "product": "Private Connectivity",
+  "file": "private-connectivity.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Private-Connectivity.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "private-service-connect",
+  "product": "Private Service Connect",
+  "file": "private-service-connect.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Private-Service-Connect.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "producer-portal",
+  "product": "Producer Portal",
+  "file": "producer-portal.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Producer-Portal.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "profiler",
+  "product": "Profiler",
+  "file": "profiler.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Profiler.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "project",
+  "product": "Project",
+  "file": "project.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Project.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "pubsub",
+  "product": "PubSub",
+  "file": "pubsub.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "PubSub.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "quantum-engine",
+  "product": "Quantum Engine",
+  "file": "quantum-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Quantum-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "quotas",
+  "product": "Quotas",
+  "file": "quotas.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Quotas.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "real-world-insights",
+  "product": "Real world Insights",
+  "file": "real-world-insights.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Real-world-Insights.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "recommendations-ai",
+  "product": "Recommendations AI",
+  "file": "recommendations-ai.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Recommendations-AI.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "release-notes",
+  "product": "Release Notes",
+  "file": "release-notes.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Release-Notes.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "retail-api",
+  "product": "Retail API",
+  "file": "retail-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Retail-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "risk-manager",
+  "product": "Risk Manager",
+  "file": "risk-manager.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Risk-Manager.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "runtime-config",
+  "product": "Runtime Config",
+  "file": "runtime-config.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Runtime-Config.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "security-command-center",
+  "product": "Security Command Center",
+  "file": "security-command-center.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Security-Command-Center.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "security-health-advisor",
+  "product": "Security Health Advisor",
+  "file": "security-health-advisor.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Security-Health-Advisor.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "security-key-enforcement",
+  "product": "Security Key Enforcement",
+  "file": "security-key-enforcement.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Security-Key-Enforcement.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "security",
+  "product": "Security",
+  "file": "security.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Security.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "service-discovery",
+  "product": "Service Discovery",
+  "file": "service-discovery.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Service-Discovery.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "speech-to-text",
+  "product": "Speech To Text",
+  "file": "speech-to-text.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Speech-To-Text.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "stackdriver",
+  "product": "Stackdriver",
+  "file": "stackdriver.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Stackdriver.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "standard-network-tier",
+  "product": "Standard Network Tier",
+  "file": "standard-network-tier.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Standard-Network-Tier.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "stream-suite",
+  "product": "Stream Suite",
+  "file": "stream-suite.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Stream-Suite.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "support",
+  "product": "Support",
+  "file": "support.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Support.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "tensorflow-enterprise",
+  "product": "Tensorflow Enterprise",
+  "file": "tensorflow-enterprise.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Tensorflow-Enterprise.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "text-to-speech",
+  "product": "Text To Speech",
+  "file": "text-to-speech.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Text-To-Speech.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "tools-for-powershell",
+  "product": "Tools For Powershell",
+  "file": "tools-for-powershell.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Tools-For-Powershell.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "trace",
+  "product": "Trace",
+  "file": "trace.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Trace.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "traffic-director",
+  "product": "Traffic Director",
+  "file": "traffic-director.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Traffic-Director.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "transfer-appliance",
+  "product": "Transfer Appliance",
+  "file": "transfer-appliance.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Transfer-Appliance.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "transfer",
+  "product": "Transfer",
+  "file": "transfer.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Transfer.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "user-preferences",
+  "product": "User Preferences",
+  "file": "user-preferences.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "User-Preferences.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "vmware-engine",
+  "product": "VMware Engine",
+  "file": "vmware-engine.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "VMware-Engine.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "video-intelligence-api",
+  "product": "Video Intelligence API",
+  "file": "video-intelligence-api.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Video-Intelligence-API.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "virtual-private-cloud",
+  "product": "Virtual Private Cloud",
+  "file": "virtual-private-cloud.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Virtual-Private-Cloud.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "visual-inspection",
+  "product": "Visual Inspection",
+  "file": "visual-inspection.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Visual-Inspection.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "web-risk",
+  "product": "Web Risk",
+  "file": "web-risk.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Web-Risk.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "web-security-scanner",
+  "product": "Web Security Scanner",
+  "file": "web-security-scanner.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Web-Security-Scanner.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ },
+ {
+  "slug": "workload-identity-pool",
+  "product": "Workload Identity Pool",
+  "file": "workload-identity-pool.svg",
+  "source_url": "https://services.google.com/fh/files/misc/google-cloud-legacy-icons.zip",
+  "source_path_in_zip": "Workload-Identity-Pool.svg",
+  "notes": "Official Google Cloud product icon (24px color SVG)."
+ }
+]

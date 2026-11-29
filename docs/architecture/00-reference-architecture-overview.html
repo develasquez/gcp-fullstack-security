@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reference Architecture · GCP Full-Stack Zero-Trust &amp; Validation Map</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #d1d5db;
+    --dev: #15803d; --dev-bg: #f0fdf4; --qa: #b45309; --qa-bg: #fffbeb; --prd: #b91c1c; --prd-bg: #fef2f2;
+    --net: #1e3a8a; --net-bg: #eff6ff; --shared: #6d28d9; --shared-bg: #f5f3ff;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1110px; font-family: 'Google Sans', 'Roboto', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  header { left: 0; top: 0; width: 1920px; height: 74px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+  header h1 { font-size: 26px; font-weight: 600; }
+  header span { font-size: 16px; opacity: .92; }
+
+  .zone { border-radius: 14px; }
+  .zone > .zt { position: absolute; top: 12px; left: 18px; font-size: 17px; font-weight: 600; color: var(--muted); }
+  .ext { background: #ecfdf5; border: 1.5px solid #bbf7d0; }
+  .gcp { background: #f8fafc; border: 2px solid #e5e7eb; }
+  .gcp .zt { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .gcp .zt img { height: 24px; }
+  .gcp .zt small { font-weight: 400; color: var(--muted); font-size: 15px; }
+
+  .proj { border-radius: 12px; border: 2px solid; background: #fff; }
+  .proj .ph { position: absolute; top: 0; left: 0; right: 0; height: 38px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #fff; }
+  .proj .ph .env { background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; }
+  .proj .ph small { font-weight: 400; opacity: .9; font-size: 12.5px; margin-left: auto; }
+  .shr { border-color: var(--shared); background: var(--shared-bg); } .shr .ph { background: var(--shared); }
+  .dev { border-color: var(--dev); background: var(--dev-bg); } .dev .ph { background: var(--dev); }
+  .prd { border-color: var(--prd); background: var(--prd-bg); } .prd .ph { background: var(--prd); }
+
+  .card { width: 210px; height: 86px; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.18); display: flex; align-items: center; gap: 11px; padding: 0 11px; z-index: 2; }
+  .card img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+  .card b { display: block; font-size: 14px; line-height: 1.2; }
+  .card i { display: block; font-style: normal; font-size: 11.8px; color: var(--muted); line-height: 1.28; margin-top: 2px; }
+  .tag { position: absolute; top: -10px; right: 8px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #1e3a8a; color: #fff; letter-spacing: .04em; }
+  .tag.live { background: #16a34a; }
+  .note { font-size: 12.5px; color: var(--muted); line-height: 1.38; z-index: 2; }
+
+  svg#wires { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; }
+  .wl { font-size: 12px; fill: #374151; font-weight: 600; }
+  .wl-bg { fill: #fff; opacity: 1; }
+
+  .legend { left: 20px; top: 800px; width: 760px; height: 290px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .legend h3, .notes h3 { font-size: 17px; margin-bottom: 8px; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 13px; }
+  .lg div { display: flex; align-items: center; gap: 10px; }
+  .sw { width: 42px; height: 26px; border-radius: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .sw img { width: 22px; height: 22px; }
+  .chip { padding: 2px 9px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .05em; min-width: 44px; text-align: center; }
+  .ln { width: 44px; flex-shrink: 0; }
+  .notes { left: 800px; top: 800px; width: 1100px; height: 290px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .notes ol { padding-left: 22px; font-size: 12.5px; line-height: 1.38; display: grid; gap: 5px; }
+  .notes li::marker { font-weight: 700; color: var(--accent); }
+  sup { font-size: 10.5px; font-weight: 700; color: var(--accent); margin-left: 2px; }
+</style>
+</head>
+<body>
+<header class="abs">
+  <h1>Reference Architecture · GCP Full-Stack Zero-Trust &amp; Validation Map</h1>
+  <span>gcp-fullstack-security v1.3.0 · 15 Invariants · 14 Subcommands</span>
+</header>
+
+<!-- LEFT ZONE: INTERNET & CI/CD SUPPLY CHAIN -->
+<div class="abs zone ext" style="left:20px;top:96px;width:270px;height:684px"><div class="zt">Users &amp; CI/CD Supply Chain</div></div>
+<div class="abs card" id="users" style="left:50px;top:205px"><span class="tag live">probe-edge</span><img src="icons/iam.svg"><div><b>Users &amp; API Clients</b><i>HTTPS TLS 1.2+ only</i></div></div>
+<div class="abs card" id="github" style="left:50px;top:355px"><span class="tag">I-13 · scan-repo</span><img src="icons/workload-identity-pool.svg"><div><b>Private Git + WIF</b><i>OIDC · 0 SA JSON keys<sup>1</sup></i></div></div>
+<div class="abs card" id="build" style="left:50px;top:505px"><span class="tag">I-13 · gate</span><img src="icons/cloud-build.svg"><div><b>Cloud Build Pool</b><i>Private VPC · Trivy scan</i></div></div>
+<div class="abs card" id="ar" style="left:50px;top:655px"><span class="tag">I-05 · scan-iac</span><img src="icons/artifact-registry.svg"><div><b>Artifact Registry</b><i>Signed @sha256 distroless</i></div></div>
+
+<!-- CENTER & RIGHT: GCP ORGANIZATION TRUST BOUNDARIES -->
+<div class="abs zone gcp" style="left:315px;top:96px;width:1585px;height:684px">
+  <div class="zt"><img src="icons/google-cloud.svg"> <small>GCP Organization · Separate Projects per Trust Boundary (Invariant I-01)</small></div>
+</div>
+
+<!-- PROJECT 1: PROD CORE -->
+<div class="abs proj prd" style="left:335px;top:148px;width:920px;height:612px">
+  <div class="ph"><span class="env">PRD</span> prod-app-core <small>Custom VPC · Private Google Access · Zero Default SA</small></div>
+</div>
+
+<!-- Col A: Edge & Admission -->
+<div class="abs card" id="lb" style="left:360px;top:205px"><span class="tag live">I-04 · probe-edge</span><img src="icons/cloud-load-balancing.svg"><div><b>Global HTTPS LB</b><i>Managed TLS · No HTTP</i></div></div>
+<div class="abs card" id="armor" style="left:360px;top:355px"><span class="tag live">I-04 · audit-perimeter</span><img src="icons/cloud-armor.svg"><div><b>Cloud Armor WAF</b><i>OWASP CRS · /admin 403<sup>2</sup></i></div></div>
+<div class="abs card" id="iap" style="left:360px;top:505px"><span class="tag live">I-08 · probe-edge</span><img src="icons/iap.svg"><div><b>Identity-Aware Proxy</b><i>ES256 JWT · Zero allUsers</i></div></div>
+<div class="abs card" id="binauth" style="left:360px;top:655px"><span class="tag live">I-05 · audit-gke</span><img src="icons/binary-authorization.svg"><div><b>Binary Authorization</b><i>Enforced attestations</i></div></div>
+
+<!-- Col B: Compute & App Runtime -->
+<div class="abs card" id="cr_edge" style="left:660px;top:205px"><span class="tag live">I-04/14 · scan-iac</span><img src="icons/cloud-run.svg"><div><b>Cloud Run · Edge GW</b><i>Envoy/Nginx · LB-only<sup>3</sup></i></div></div>
+<div class="abs card" id="cr_int" style="left:660px;top:355px"><span class="tag live">I-06..10 · scan-appsec</span><img src="icons/cloud-run.svg"><div><b>Cloud Run · Services</b><i>Polyglot · internal only<sup>4</sup></i></div></div>
+<div class="abs card" id="gke" style="left:660px;top:505px"><span class="tag live">I-05 · audit-gke</span><img src="icons/google-kubernetes-engine.svg"><div><b>GKE Private Cluster</b><i>No public CIDR · Anti-LOTL</i></div></div>
+<div class="abs card" id="idp" style="left:660px;top:655px"><span class="tag live">I-06/08 · scan-appsec</span><img src="icons/identity-platform.svg"><div><b>Identity &amp; RBAC</b><i>ES256 + IAP_AUDIENCE</i></div></div>
+
+<!-- Col C: IAM, Secrets, Data & AI -->
+<div class="abs card" id="iam_sa" style="left:960px;top:205px"><span class="tag live">I-02 · audit-iam</span><img src="icons/key-management-service.svg"><div><b>Dedicated SAs + KMS</b><i>1 SA/svc · AES-GCM AAD</i></div></div>
+<div class="abs card" id="secrets" style="left:960px;top:355px"><span class="tag live">I-03/09 · scan-secrets</span><img src="icons/secret-manager.svg"><div><b>Secret Manager</b><i>Per-secret IAM · Write-only</i></div></div>
+<div class="abs card" id="data" style="left:960px;top:505px"><span class="tag live">I-12 · audit-data</span><img src="icons/cloud-sql.svg"><div><b>SQL · Redis · GCS</b><i>Private IP · mTLS · pgaudit</i></div></div>
+<div class="abs card" id="vertex" style="left:960px;top:655px"><span class="tag live">I-09/11 · audit-iam</span><img src="icons/vertex-ai.svg"><div><b>Vertex AI (IAM/ADC)</b><i>Zero static LLM API keys</i></div></div>
+
+<!-- PROJECT 2: SECURITY & OBSERVABILITY (SHARED) -->
+<div class="abs proj shr" style="left:1280px;top:148px;width:280px;height:612px">
+  <div class="ph"><span class="env">SHR</span> sec-ops-audit</div>
+</div>
+<div class="abs card" id="logs" style="left:1315px;top:205px"><span class="tag">I-15 · forensics</span><img src="icons/cloud-audit-logs.svg"><div><b>Audit Logs + WORM</b><i>Data Access · Immutable</i></div></div>
+<div class="abs card" id="mon" style="left:1315px;top:355px"><span class="tag">I-15 · forensics</span><img src="icons/cloud-monitoring.svg"><div><b>Cloud Monitoring</b><i>11 high-fidelity SIEM alerts</i></div></div>
+<div class="abs card" id="scc" style="left:1315px;top:505px"><span class="tag">I-15 · ir</span><img src="icons/security-command-center.svg"><div><b>Security Command Ctr</b><i>Event Threat Detection</i></div></div>
+<div class="abs card" id="budget" style="left:1315px;top:655px"><span class="tag">I-11 · report</span><img src="icons/billing.svg"><div><b>Billing Budgets</b><i>LLMjacking caps &amp; alerts</i></div></div>
+
+<!-- PROJECT 3: ISOLATED AI SANDBOX (SEPARATE TRUST BOUNDARY) -->
+<div class="abs proj dev" style="left:1585px;top:148px;width:295px;height:612px">
+  <div class="ph"><span class="env">LAB</span> sandbox-ai-labs</div>
+</div>
+<div class="abs card" id="sandbox" style="left:1627px;top:230px"><span class="tag live">I-01/10 · audit-iam</span><img src="icons/cloud-run.svg"><div><b>Untrusted Sandbox</b><i>gVisor Job · 0 IAM roles<sup>5</sup></i></div></div>
+<div class="abs card" id="nat" style="left:1627px;top:400px"><span class="tag live">I-10 · audit-perimeter</span><img src="icons/cloud-nat.svg"><div><b>Isolated VPC + NAT</b><i>SSRF &amp; metadata blocked</i></div></div>
+<div class="abs note" style="left:1615px;top:520px;width:235px"><b>Strict Trust Boundary (I-01):</b><br>Zero VPC Peering, zero Shared VPC, and zero shared IAM with <b>prod-app-core</b>. Cross-project calls allowed only via external authenticated API Gateway.</div>
+
+<svg id="wires" width="1920" height="1060">
+  <defs>
+    <marker id="a-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+</svg>
+
+<!-- LEGEND -->
+<div class="abs legend">
+  <h3>Legend · Validation Badges &amp; Flows</h3>
+  <div class="lg">
+    <div><span class="tag live" style="position:static">I-XX · audit-*</span>Live read-only GCP / HTTP check</div>
+    <div><span class="tag" style="position:static">I-XX · scan-*</span>Static repo / IR / gate check</div>
+    <div><span class="chip" style="background:var(--prd)">PRD</span>Production Core trust boundary</div>
+    <div><span class="chip" style="background:var(--shared)">SHR</span>Immutable Security &amp; Audit project</div>
+    <div><span class="chip" style="background:var(--dev)">LAB</span>Isolated Sandbox (zero peering)</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#374151" stroke-width="2.5" marker-end="url(#a-solid)"/></svg>Authenticated request / deploy flow</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#a-purple)"/></svg>IAM / ADC / Secret Manager / KMS</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#dc2626" stroke-width="2.5" marker-end="url(#a-red)"/></svg>Private VPC / PSC / mTLS data link</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a-blue)"/></svg>Audit logs, SIEM alerts &amp; billing</div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="abs notes">
+  <h3>Architecture &amp; Skill Validation Notes</h3>
+  <ol>
+    <li><b>CI/CD &amp; Supply Chain (I-13):</b> GitHub Actions authenticates via Workload Identity Federation (zero JSON keys). <code>gcp-sec.sh gate</code> runs <code>scan-repo --fail-on-critical</code> + <code>audit-gcp</code> before 100% rollout.</li>
+    <li><b>Edge Perimeter (I-04):</b> Cloud Armor blocks OWASP CRS, <code>/admin*</code>, dotfiles (<code>/.env</code>), and fuzzers (<code>ffuf</code>). <code>probe-edge</code> verifies live 403/404 blocks on all domains and direct <code>*.run.app</code> URLs.</li>
+    <li><b>IAP + Envoy Forwarding (I-08/I-14):</b> Envoy copies <code>x-goog-iap-jwt-assertion</code> using <code>OVERWRITE_IF_EXISTS_OR_ADD</code>; Nginx enforces <code>absolute_redirect off;</code> and full Security Headers.</li>
+    <li><b>Polyglot Runtime Safety (I-06..I-10):</b> <code>scan-appsec</code> audits Node.js, Python, Go, Java, Rust, and .NET Core for auth backdoors, JWT fallbacks, SQLi, SSRF, command injection, unsafe deserialization, and weak crypto.</li>
+    <li><b>Anti-RCE Sandbox (I-01/I-10):</b> Untrusted user/agent code never runs inside <code>node:vm</code> or <code>prod-app-core</code>; it executes in gVisor Cloud Run Jobs with 0 IAM roles and socket-level SSRF filters.</li>
+    <li><b>Icons:</b> Official Google Cloud SVG icon set (provenance in <code>icons/manifest-gcp.json</code>).</li>
+  </ol>
+</div>
+
+<script>
+const svg = document.getElementById('wires');
+const NS = 'http://www.w3.org/2000/svg';
+const R = id => document.getElementById(id).getBoundingClientRect();
+const STY = {
+  solid:  { stroke: '#374151', mk: 'a-solid' },
+  red:    { stroke: '#dc2626', mk: 'a-red' },
+  purple: { stroke: '#6d28d9', mk: 'a-purple' },
+  blue:   { stroke: '#2563eb', mk: 'a-blue', dash: '7 5' },
+};
+function pt(r, side) {
+  return { r: [r.right, r.top + r.height / 2], l: [r.left, r.top + r.height / 2],
+           t: [r.left + r.width / 2, r.top], b: [r.left + r.width / 2, r.bottom] }[side];
+}
+function wire(a, b, { s = 'solid', from = 'r', to = 'l', mid = null, label = '', lx = null, ly = null } = {}) {
+  const [x1, y1] = pt(R(a), from), [x2, y2] = pt(R(b), to);
+  let d;
+  if ((from === 'r' || from === 'l') && (to === 'l' || to === 'r')) {
+    const xm = mid ?? (x1 + x2) / 2;
+    d = `M${x1},${y1} H${xm} V${y2} H${x2}`;
+  } else if ((from === 'b' || from === 't') && (to === 't' || to === 'b')) {
+    const ym = mid ?? (y1 + y2) / 2;
+    d = `M${x1},${y1} V${ym} H${x2} V${y2}`;
+  } else {
+    d = `M${x1},${y1} H${x2} V${y2}`;
+  }
+  const st = STY[s];
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', st.stroke);
+  p.setAttribute('stroke-width', '2.4'); p.setAttribute('marker-end', `url(#${st.mk})`);
+  p.setAttribute('data-wire', `${a}>${b}`);
+  if (st.dash) p.setAttribute('stroke-dasharray', st.dash);
+  svg.appendChild(p);
+  if (label) {
+    const tx = lx ?? (x1 + x2) / 2, ty = ly ?? Math.min(y1, y2) - 8;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('class', 'wl'); t.setAttribute('text-anchor', 'middle');
+    t.textContent = label;
+    svg.appendChild(t);
+    const bb = t.getBBox();
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', bb.x - 4); bg.setAttribute('y', bb.y - 1); bg.setAttribute('width', bb.width + 8); bg.setAttribute('height', bb.height + 2);
+    bg.setAttribute('rx', 3); bg.setAttribute('class', 'wl-bg');
+    svg.insertBefore(bg, t);
+  }
+}
+
+// Left -> Edge & Supply Chain
+wire('users', 'lb', { label: 'HTTPS', lx: 305, ly: 236 });
+wire('github', 'build', { from: 'b', to: 't' });
+wire('build', 'ar', { from: 'b', to: 't' });
+wire('ar', 'binauth', { label: '@sha256', lx: 305, ly: 686 });
+
+// Edge vertical flow
+wire('lb', 'armor', { from: 'b', to: 't' });
+wire('armor', 'iap', { from: 'b', to: 't' });
+
+// Edge -> Compute
+wire('iap', 'cr_edge', { mid: 615, label: 'IAP JWT', lx: 615, ly: 325 });
+wire('iap', 'gke', { mid: 615 });
+wire('binauth', 'gke', { s: 'purple', mid: 638 });
+wire('cr_edge', 'cr_int', { from: 'b', to: 't' });
+wire('cr_int', 'idp', { s: 'purple', mid: 890, from: 'r', to: 'r' });
+
+// Compute -> IAM, Secrets, Data, AI
+wire('cr_edge', 'iam_sa', { s: 'purple' });
+wire('iam_sa', 'secrets', { s: 'purple', from: 'b', to: 't' });
+wire('cr_int', 'secrets', { s: 'purple' });
+wire('gke', 'data', { s: 'red', label: 'PSC / mTLS', lx: 917, ly: 536 });
+wire('cr_int', 'vertex', { s: 'purple', mid: 944 });
+
+// Telemetry & SIEM (prod -> sec-ops-audit)
+wire('iam_sa', 'logs', { s: 'blue', label: 'Audit', lx: 1265, ly: 236 });
+wire('logs', 'mon', { s: 'blue', from: 'b', to: 't' });
+wire('mon', 'scc', { s: 'blue', from: 'b', to: 't' });
+wire('vertex', 'budget', { s: 'blue', label: 'Quotas', lx: 1265, ly: 686 });
+
+// Isolated Sandbox
+wire('sandbox', 'nat', { s: 'red', from: 'b', to: 't' });
+</script>
+</body>
+</html>

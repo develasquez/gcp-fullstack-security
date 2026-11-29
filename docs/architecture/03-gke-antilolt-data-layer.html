@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Area 3 · GKE Hardening, 4-Layer Anti-LOTL &amp; Private Data Tier</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #d1d5db;
+    --dev: #15803d; --dev-bg: #f0fdf4; --prd: #b91c1c; --prd-bg: #fef2f2;
+    --net: #1e3a8a; --net-bg: #eff6ff; --shared: #6d28d9; --shared-bg: #f5f3ff;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1015px; font-family: 'Google Sans', 'Roboto', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  header { left: 0; top: 0; width: 1920px; height: 74px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+  header h1 { font-size: 26px; font-weight: 600; }
+  header span { font-size: 16px; opacity: .92; }
+
+  .zone { border-radius: 14px; }
+  .zone > .zt { position: absolute; top: 12px; left: 18px; font-size: 17px; font-weight: 600; color: var(--muted); }
+  .gcp { background: #f8fafc; border: 2px solid #e5e7eb; }
+  .gcp .zt { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .gcp .zt img { height: 24px; }
+  .gcp .zt small { font-weight: 400; color: var(--muted); font-size: 15px; }
+
+  .proj { border-radius: 12px; border: 2px solid; background: #fff; }
+  .proj .ph { position: absolute; top: 0; left: 0; right: 0; height: 38px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #fff; }
+  .proj .ph .env { background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; }
+  .proj .ph small { font-weight: 400; opacity: .9; font-size: 12.5px; margin-left: auto; }
+  .net { border-color: var(--net); background: var(--net-bg); } .net .ph { background: var(--net); }
+  .prd { border-color: var(--prd); background: var(--prd-bg); } .prd .ph { background: var(--prd); }
+  .shr { border-color: var(--shared); background: var(--shared-bg); } .shr .ph { background: var(--shared); }
+
+  .card { width: 215px; height: 86px; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.18); display: flex; align-items: center; gap: 11px; padding: 0 11px; z-index: 2; }
+  .card img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+  .card b { display: block; font-size: 14px; line-height: 1.2; }
+  .card i { display: block; font-style: normal; font-size: 11.8px; color: var(--muted); line-height: 1.28; margin-top: 2px; }
+  .tag { position: absolute; top: -10px; right: 8px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #1e3a8a; color: #fff; letter-spacing: .04em; }
+  .tag.live { background: #16a34a; }
+  .note { font-size: 12.5px; color: var(--muted); line-height: 1.38; z-index: 2; }
+
+  svg#wires { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; }
+  .wl { font-size: 12px; fill: #374151; font-weight: 600; }
+  .wl-bg { fill: #fff; opacity: .94; }
+
+  .legend { left: 20px; top: 700px; width: 720px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .legend h3, .notes h3 { font-size: 17px; margin-bottom: 8px; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 13px; }
+  .lg div { display: flex; align-items: center; gap: 10px; }
+  .ln { width: 44px; flex-shrink: 0; }
+  .notes { left: 760px; top: 700px; width: 1140px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .notes ol { padding-left: 22px; font-size: 12.5px; line-height: 1.38; display: grid; gap: 5px; }
+  .notes li::marker { font-weight: 700; color: var(--accent); }
+  sup { font-size: 10.5px; font-weight: 700; color: var(--accent); margin-left: 2px; }
+</style>
+</head>
+<body>
+<header class="abs">
+  <h1>Area 3 · GKE Private Control Plane, 4-Layer Anti-LOTL &amp; Private Data Tier</h1>
+  <span>Invariants I-05, I-12 · Subcommands: audit-gke · audit-data · scan-iac</span>
+</header>
+
+<div class="abs zone gcp" style="left:20px;top:96px;width:1880px;height:584px">
+  <div class="zt"><img src="icons/google-cloud.svg"> <small>Zero Public GKE CIDRs · Anti-LOTL (BinAuthz + Distroless + VAP + RBAC) · Private IP Data Tier with pgaudit &amp; mTLS</small></div>
+</div>
+
+<!-- LEFT BOX: PRIVATE CI/CD & ADMISSION -->
+<div class="abs proj shr" style="left:40px;top:148px;width:300px;height:512px">
+  <div class="ph"><span class="env">CI/CD</span> Private Build &amp; Sign</div>
+</div>
+<div class="abs card" id="cb_pool" style="left:82px;top:215px"><span class="tag live">I-05 · audit-gke</span><img src="icons/cloud-build.svg"><div><b>Private Worker Pool</b><i>Inside VPC · No public CIDR<sup>1</sup></i></div></div>
+<div class="abs card" id="ar" style="left:82px;top:375px"><span class="tag live">I-13 · scan-iac</span><img src="icons/artifact-registry.svg"><div><b>Artifact Registry</b><i>Immutable @sha256 + CVE</i></div></div>
+<div class="abs card" id="binauth" style="left:82px;top:535px"><span class="tag live">I-05 · audit-gke</span><img src="icons/binary-authorization.svg"><div><b>Binary Authorization</b><i>Signed CI attestations<sup>2</sup></i></div></div>
+
+<!-- CENTER BOX: HARDENED GKE CLUSTER -->
+<div class="abs proj prd" style="left:365px;top:148px;width:855px;height:512px">
+  <div class="ph"><span class="env">GKE</span> Private GKE Cluster · 4-Layer Anti-LOTL Defense <small>Dedicated Node SA · Shielded Nodes</small></div>
+</div>
+
+<div class="abs card" id="cp" style="left:395px;top:215px"><span class="tag live">I-05 · audit-gke</span><img src="icons/google-kubernetes-engine.svg"><div><b>Private Control Plane</b><i>MAN on · publicCIDRs=false</i></div></div>
+<div class="abs card" id="vap" style="left:395px;top:375px"><span class="tag live">I-05 · scan-iac</span><img src="icons/security-command-center.svg"><div><b>Admission Policy VAP</b><i>Blocks naked &amp; root pods<sup>3</sup></i></div></div>
+<div class="abs card" id="rbac" style="left:395px;top:535px"><span class="tag live">I-05 · scan-iac</span><img src="icons/iam.svg"><div><b>Least-Privilege RBAC</b><i>No pods/exec or create<sup>4</sup></i></div></div>
+
+<div class="abs card" id="pods" style="left:705px;top:270px"><span class="tag live">I-05/13 · scan-iac</span><img src="icons/container-optimized-os.svg"><div><b>Distroless / Chiseled</b><i>Zero /bin/sh · Non-root</i></div></div>
+<div class="abs card" id="wi" style="left:705px;top:460px"><span class="tag live">I-02/05 · audit-gke</span><img src="icons/workload-identity-pool.svg"><div><b>Workload Identity 1:1</b><i>1 KSA -&gt; 1 GSA per app</i></div></div>
+
+<div class="abs card" id="netpol" style="left:975px;top:365px"><span class="tag live">I-05 · audit-gke</span><img src="icons/vpc.svg"><div><b>Dataplane V2 NetPol</b><i>Default-Deny Ing + Egr<sup>5</sup></i></div></div>
+
+<!-- RIGHT BOX: PRIVATE DATA TIER -->
+<div class="abs proj net" style="left:1245px;top:148px;width:635px;height:512px">
+  <div class="ph"><span class="env">DATA</span> Private VPC Data &amp; Storage Tier <small>Private Service Access / PSC Only</small></div>
+</div>
+
+<div class="abs card" id="psc" style="left:1275px;top:365px"><span class="tag live">I-12 · audit-data</span><img src="icons/psc.svg"><div><b>Private Service Access</b><i>Zero public DB IPs</i></div></div>
+
+<div class="abs card" id="sql" style="left:1595px;top:210px"><span class="tag live">I-12 · audit-data</span><img src="icons/cloud-sql.svg"><div><b>Cloud SQL Postgres</b><i>mTLS · IAM · pgaudit · RLS<sup>6</sup></i></div></div>
+<div class="abs card" id="redis" style="left:1595px;top:365px"><span class="tag live">I-12 · audit-data</span><img src="icons/memorystore.svg"><div><b>Memorystore Redis</b><i>Private VPC · TLS + AUTH</i></div></div>
+<div class="abs card" id="gcs" style="left:1595px;top:525px"><span class="tag live">I-12 · audit-data</span><img src="icons/cloud-storage.svg"><div><b>Cloud Storage (GCS)</b><i>UBLA · PAP enforced · V4</i></div></div>
+
+<svg id="wires" width="1920" height="960">
+  <defs>
+    <marker id="a-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+</svg>
+
+<div class="abs legend">
+  <h3>Legend · GKE &amp; Data Tier Validation</h3>
+  <div class="lg">
+    <div><span class="tag live" style="position:static">I-05 · audit-gke</span>Live GKE posture check (read-only)</div>
+    <div><span class="tag live" style="position:static">I-12 · audit-data</span>Live Cloud SQL &amp; GCS posture check</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#374151" stroke-width="2.5" marker-end="url(#a-solid)"/></svg>Private deploy / admission flow</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#a-purple)"/></svg>Attestation, RBAC &amp; Workload Identity</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#dc2626" stroke-width="2.5" marker-end="url(#a-red)"/></svg>Private VPC / PSC / mTLS database link</div>
+  </div>
+</div>
+
+<div class="abs notes">
+  <h3>Area 3 · Reference Scenario &amp; What the Skill Validates</h3>
+  <ol>
+    <li><b>Zero-Downtime Control Plane Lock (I-05):</b> Provision a Cloud Build Private Worker Pool first, then set <code>gcpPublicCidrsAccessEnabled=false</code>. <code>audit-gke</code> blocks any cluster exposing API Server to GCP public egress CIDRs.</li>
+    <li><b>4-Layer Anti-LOTL Defense (I-05):</b> Binary Authorization alone cannot stop an attacker reusing your own private image. Combine (1) BinAuthz <code>@sha256</code>, (2) shell-less Distroless/Chiseled images, (3) <code>ValidatingAdmissionPolicy</code> blocking naked pods, and (4) strict RBAC.</li>
+    <li><b>Naked Pod &amp; Privilege Guard (I-05):</b> <code>templates/k8s-block-naked-pods-vap.yaml</code> rejects any Pod lacking <code>ownerReferences</code>; <code>scan-iac</code> rejects <code>privileged: true</code>, <code>hostNetwork</code>, <code>runAsUser: 0</code>, and <code>cluster-admin</code>.</li>
+    <li><b>RBAC Containment (I-05):</b> Treat <code>pods/create</code> as equivalent to <code>secrets/get</code> (ad-hoc pods mount Secrets via <code>secretKeyRef</code> and exfiltrate via <code>kubectl logs</code>).</li>
+    <li><b>Default-Deny eBPF NetworkPolicies (I-05):</b> <code>templates/gke-default-deny-netpol.yaml</code> restricts pod egress to DNS, Cloud SQL, Redis, and explicit external endpoints only.</li>
+    <li><b>Private Data Tier (I-12):</b> <code>audit-data</code> checks <code>ipv4Enabled=false</code>, <code>0.0.0.0/0</code> networks, mTLS/SSL, <code>cloudsql.enable_pgaudit=on</code>, <code>log_connections=on</code>, backups, deletion protection, and GCS UBLA + PAP. <b>Icons:</b> Official GCP SVG set.</li>
+  </ol>
+</div>
+
+<script>
+const svg = document.getElementById('wires');
+const NS = 'http://www.w3.org/2000/svg';
+const R = id => document.getElementById(id).getBoundingClientRect();
+const STY = {
+  solid:  { stroke: '#374151', mk: 'a-solid' },
+  red:    { stroke: '#dc2626', mk: 'a-red' },
+  purple: { stroke: '#6d28d9', mk: 'a-purple' },
+};
+function pt(r, side) {
+  return { r: [r.right, r.top + r.height / 2], l: [r.left, r.top + r.height / 2],
+           t: [r.left + r.width / 2, r.top], b: [r.left + r.width / 2, r.bottom] }[side];
+}
+function wire(a, b, { s = 'solid', from = 'r', to = 'l', mid = null, label = '', lx = null, ly = null } = {}) {
+  const [x1, y1] = pt(R(a), from), [x2, y2] = pt(R(b), to);
+  let d;
+  if ((from === 'r' || from === 'l') && (to === 'l' || to === 'r')) {
+    const xm = mid ?? (x1 + x2) / 2;
+    d = `M${x1},${y1} H${xm} V${y2} H${x2}`;
+  } else if ((from === 'b' || from === 't') && (to === 't' || to === 'b')) {
+    const ym = mid ?? (y1 + y2) / 2;
+    d = `M${x1},${y1} V${ym} H${x2} V${y2}`;
+  } else {
+    d = `M${x1},${y1} H${x2} V${y2}`;
+  }
+  const st = STY[s];
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', st.stroke);
+  p.setAttribute('stroke-width', '2.4'); p.setAttribute('marker-end', `url(#${st.mk})`);
+  p.setAttribute('data-wire', `${a}>${b}`);
+  svg.appendChild(p);
+  if (label) {
+    const tx = lx ?? (x1 + x2) / 2, ty = ly ?? Math.min(y1, y2) - 8;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('class', 'wl'); t.setAttribute('text-anchor', 'middle');
+    t.textContent = label;
+    svg.appendChild(t);
+    const bb = t.getBBox();
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', bb.x - 4); bg.setAttribute('y', bb.y - 1); bg.setAttribute('width', bb.width + 8); bg.setAttribute('height', bb.height + 2);
+    bg.setAttribute('rx', 3); bg.setAttribute('class', 'wl-bg');
+    svg.insertBefore(bg, t);
+  }
+}
+
+// CI/CD -> GKE Control Plane
+wire('cb_pool', 'ar', { from: 'b', to: 't' });
+wire('ar', 'binauth', { s: 'purple', from: 'b', to: 't' });
+wire('cb_pool', 'cp', { label: 'Private', lx: 348, ly: 245 });
+wire('binauth', 'vap', { s: 'purple', mid: 348 });
+
+// GKE Admission -> Pods -> NetPol
+wire('cp', 'vap', { from: 'b', to: 't' });
+wire('rbac', 'vap', { s: 'purple', from: 't', to: 'b' });
+wire('vap', 'pods', { mid: 655, label: 'Admit', lx: 655, ly: 325 });
+wire('wi', 'pods', { s: 'purple', from: 't', to: 'b', label: '1:1 SA', lx: 812, ly: 412 });
+wire('pods', 'netpol', { mid: 945 });
+
+// NetPol -> Private Data Tier
+wire('netpol', 'psc', { s: 'red', label: 'Private', lx: 1232, ly: 396 });
+wire('psc', 'sql', { s: 'red', mid: 1540, label: 'mTLS :5432', lx: 1540, ly: 270 });
+wire('psc', 'redis', { s: 'red', mid: 1540, label: 'TLS :6379', lx: 1540, ly: 396 });
+wire('psc', 'gcs', { s: 'purple', mid: 1540, label: 'Bucket IAM', lx: 1540, ly: 540 });
+</script>
+</body>
+</html>

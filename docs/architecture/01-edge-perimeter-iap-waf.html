@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Area 1 · Edge Perimeter, IAP, Cloud Armor WAF &amp; Admin Isolation</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #d1d5db;
+    --dev: #15803d; --dev-bg: #f0fdf4; --qa: #b45309; --qa-bg: #fffbeb; --prd: #b91c1c; --prd-bg: #fef2f2;
+    --net: #1e3a8a; --net-bg: #eff6ff; --shared: #6d28d9; --shared-bg: #f5f3ff;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1015px; font-family: 'Google Sans', 'Roboto', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  header { left: 0; top: 0; width: 1920px; height: 74px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+  header h1 { font-size: 26px; font-weight: 600; }
+  header span { font-size: 16px; opacity: .92; }
+
+  .zone { border-radius: 14px; }
+  .zone > .zt { position: absolute; top: 12px; left: 18px; font-size: 17px; font-weight: 600; color: var(--muted); }
+  .threat { background: #fef2f2; border: 1.5px solid #fecaca; }
+  .ext { background: #ecfdf5; border: 1.5px solid #bbf7d0; }
+  .gcp { background: #f8fafc; border: 2px solid #e5e7eb; }
+  .gcp .zt { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .gcp .zt img { height: 24px; }
+  .gcp .zt small { font-weight: 400; color: var(--muted); font-size: 15px; }
+
+  .proj { border-radius: 12px; border: 2px solid; background: #fff; }
+  .proj .ph { position: absolute; top: 0; left: 0; right: 0; height: 38px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #fff; }
+  .proj .ph .env { background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; }
+  .proj .ph small { font-weight: 400; opacity: .9; font-size: 12.5px; margin-left: auto; }
+  .net { border-color: var(--net); background: var(--net-bg); } .net .ph { background: var(--net); }
+  .prd { border-color: var(--prd); background: var(--prd-bg); } .prd .ph { background: var(--prd); }
+  .shr { border-color: var(--shared); background: var(--shared-bg); } .shr .ph { background: var(--shared); }
+
+  .card { width: 215px; height: 86px; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.18); display: flex; align-items: center; gap: 11px; padding: 0 11px; z-index: 2; }
+  .card img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+  .card b { display: block; font-size: 14px; line-height: 1.2; }
+  .card i { display: block; font-style: normal; font-size: 11.8px; color: var(--muted); line-height: 1.28; margin-top: 2px; }
+  .card.tbd { background: #f3f4f6; border: 1.5px dashed #9ca3af; box-shadow: none; }
+  .card.tbd img { filter: grayscale(1); opacity: .5; }
+  .card.tbd b, .card.tbd i { color: #6b7280; }
+  .tag { position: absolute; top: -10px; right: 8px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #1e3a8a; color: #fff; letter-spacing: .04em; }
+  .tag.live { background: #16a34a; }
+  .tag.deny { background: #dc2626; }
+  .tag.decom { background: #6b7280; }
+  .note { font-size: 12.5px; color: var(--muted); line-height: 1.38; z-index: 2; }
+
+  svg#wires { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; }
+  .wl { font-size: 12px; fill: #374151; font-weight: 600; }
+  .wl-bg { fill: #fff; opacity: .94; }
+
+  .legend { left: 20px; top: 700px; width: 740px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .legend h3, .notes h3 { font-size: 17px; margin-bottom: 8px; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 13px; }
+  .lg div { display: flex; align-items: center; gap: 10px; }
+  .ln { width: 44px; flex-shrink: 0; }
+  .notes { left: 780px; top: 700px; width: 1120px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .notes ol { padding-left: 22px; font-size: 12.5px; line-height: 1.38; display: grid; gap: 5px; }
+  .notes li::marker { font-weight: 700; color: var(--accent); }
+  sup { font-size: 10.5px; font-weight: 700; color: var(--accent); margin-left: 2px; }
+</style>
+</head>
+<body>
+<header class="abs">
+  <h1>Area 1 · Edge Perimeter, IAP + Envoy Forwarding, WAF &amp; Admin Isolation</h1>
+  <span>Invariants I-04, I-06, I-07, I-08, I-14 · Subcommands: probe-edge · audit-perimeter · scan-appsec</span>
+</header>
+
+<!-- LEFT: EXTERNAL ACTORS & ATTACK SCENARIOS -->
+<div class="abs zone threat" style="left:20px;top:96px;width:270px;height:360px"><div class="zt">Attack Probes (Blocked)</div></div>
+<div class="abs card" id="fuzzer" style="left:47px;top:158px"><span class="tag deny">BLOCKED 403</span><img src="icons/cloud-armor.svg"><div><b>Fuzzers &amp; Dotfiles</b><i>ffuf · /.env · /.git · /admin</i></div></div>
+<div class="abs card" id="direct_run" style="left:47px;top:315px"><span class="tag deny">BLOCKED 404</span><img src="icons/cloud-run.svg"><div><b>Direct *.run.app Hit</b><i>Bypass LB / IAP attempt<sup>1</sup></i></div></div>
+
+<div class="abs zone ext" style="left:20px;top:476px;width:270px;height:204px"><div class="zt">Legitimate Traffic</div></div>
+<div class="abs card" id="user" style="left:47px;top:545px"><span class="tag live">probe-edge</span><img src="icons/iam.svg"><div><b>Enterprise Users</b><i>HTTPS · Google SSO / OIDC</i></div></div>
+
+<!-- GCP ORGANIZATION -->
+<div class="abs zone gcp" style="left:315px;top:96px;width:1585px;height:584px">
+  <div class="zt"><img src="icons/google-cloud.svg"> <small>Zero-Trust Edge · All Aliases &amp; Port 80 Enforced · Zero allUsers on IAP Backends</small></div>
+</div>
+
+<!-- EDGE LAYER -->
+<div class="abs proj net" style="left:335px;top:148px;width:295px;height:512px">
+  <div class="ph"><span class="env">EDGE</span> Global LB + WAF + IAP</div>
+</div>
+<div class="abs card" id="armor" style="left:375px;top:210px"><span class="tag live">I-04 · probe-edge</span><img src="icons/cloud-armor.svg"><div><b>Cloud Armor Policy</b><i>OWASP CRS · Rate limit<sup>2</sup></i></div></div>
+<div class="abs card" id="lb" style="left:375px;top:365px"><span class="tag live">I-04 · audit-perimeter</span><img src="icons/cloud-load-balancing.svg"><div><b>Global HTTPS LB</b><i>TLS 1.2+ · 80-&gt;443 redir</i></div></div>
+<div class="abs card" id="iap" style="left:375px;top:520px"><span class="tag live">I-08 · probe-edge</span><img src="icons/iap.svg"><div><b>Google Cloud IAP</b><i>Signs ES256 JWT assertion</i></div></div>
+
+<!-- CLOUD RUN EDGE + INTERNAL -->
+<div class="abs proj prd" style="left:655px;top:148px;width:900px;height:512px">
+  <div class="ph"><span class="env">PRD</span> Cloud Run Zero-Trust Ingress &amp; Polyglot AuthN/RBAC <small>Dedicated SAs · Max Instances Cap</small></div>
+</div>
+
+<div class="abs card" id="nginx" style="left:685px;top:215px"><span class="tag live">I-14 · scan-iac</span><img src="icons/cloud-run.svg"><div><b>Frontend SPA (Nginx)</b><i>absolute_redirect off; CSP<sup>3</sup></i></div></div>
+<div class="abs card" id="envoy" style="left:685px;top:385px"><span class="tag live">I-08 · audit-perimeter</span><img src="icons/cloud-run.svg"><div><b>Envoy Edge Gateway</b><i>LB-only · Overwrites hdr<sup>4</sup></i></div></div>
+<div class="abs card tbd" id="legacy_gw" style="left:685px;top:545px"><span class="tag decom">DECOMMISSION</span><img src="icons/cloud-api-gateway.svg"><div><b>Legacy API Gateway</b><i>*.uc.gateway.dev audited</i></div></div>
+
+<div class="abs card" id="auth_svc" style="left:1010px;top:260px"><span class="tag live">I-06/07 · scan-appsec</span><img src="icons/identity-platform.svg"><div><b>Auth &amp; IAM Service</b><i>ES256 + IAP_AUDIENCE<sup>5</sup></i></div></div>
+<div class="abs card" id="biz_svc" style="left:1010px;top:465px"><span class="tag live">I-08 · scan-appsec</span><img src="icons/cloud-run.svg"><div><b>Internal APIs</b><i>ingress=internal · RBAC</i></div></div>
+
+<div class="abs card" id="fw" style="left:1310px;top:365px"><span class="tag live">I-04 · audit-perimeter</span><img src="icons/cloud-firewall-rules.svg"><div><b>VPC Firewall Rules</b><i>0 open 0.0.0.0/0 DB/SSH</i></div></div>
+
+<!-- ADMIN ISOLATION -->
+<div class="abs proj shr" style="left:1580px;top:148px;width:300px;height:512px">
+  <div class="ph"><span class="env">VPC</span> Isolated Admin Plane</div>
+</div>
+<div class="abs card" id="admin_idp" style="left:1622px;top:235px"><span class="tag live">I-04 · scan-iac</span><img src="icons/iam.svg"><div><b>IdP / Kong Admin</b><i>Private VPC / IAP only<sup>6</sup></i></div></div>
+<div class="abs card" id="pam" style="left:1622px;top:410px"><span class="tag live">I-02 · audit-iam</span><img src="icons/access-context-manager.svg"><div><b>PAM JIT + Bastion</b><i>IAP TCP Tunnel · 1-4h TTL</i></div></div>
+<div class="abs note" style="left:1608px;top:535px;width:244px">Keycloak <code>/admin*</code>, Kong <code>:8001</code>, and Spring <code>/actuator/env</code> are never mounted on public Ingress.</div>
+
+<svg id="wires" width="1920" height="960">
+  <defs>
+    <marker id="a-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+  </defs>
+</svg>
+
+<div class="abs legend">
+  <h3>Legend · Perimeter Validation Controls</h3>
+  <div class="lg">
+    <div><span class="tag live" style="position:static">I-XX · cmd</span>Active control verified by skill</div>
+    <div><span class="tag deny" style="position:static">BLOCKED</span>Verified 403/404 by <code>probe-edge</code></div>
+    <div><span class="tag decom" style="position:static">DECOMMISSION</span>Legacy path flagged for removal</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#374151" stroke-width="2.5" marker-end="url(#a-solid)"/></svg>Allowed authenticated traffic</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a-red)"/></svg>Blocked attack / bypass probe</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#a-purple)"/></svg>Cryptographic JWT / IAM S2S auth</div>
+  </div>
+</div>
+
+<div class="abs notes">
+  <h3>Area 1 · Reference Scenario &amp; What the Skill Validates</h3>
+  <ol>
+    <li><b>Direct Cloud Run Bypass Blocked (I-04):</b> Edge services enforce <code>--ingress=internal-and-cloud-load-balancing</code> + IAP Service Agent invoker only. <code>gcp-sec.sh probe-edge --run-url ...</code> validates HTTP 404/403.</li>
+    <li><b>Cloud Armor WAF Rules (I-04):</b> Blocks OWASP ModSecurity CRS, <code>/admin*</code>, dotfiles (<code>/.env</code>, <code>/.git</code>), and fuzzers (<code>ffuf</code>, <code>sqlmap</code>, <code>nuclei</code>) + throttles <code>/api/auth/*</code>.</li>
+    <li><b>Nginx &amp; Frontend Hygiene (I-14):</b> <code>scan-iac</code> verifies <code>absolute_redirect off;</code> (prevents HTTP downgrade behind LB) and HSTS/CSP/XCTO headers; <code>scan-appsec</code> catches XSS sinks and wildcard CORS.</li>
+    <li><b>Anti-Spoofing Envoy Header Forwarding (I-08):</b> Cloud Run GFE strips <code>x-goog-iap-jwt-assertion</code> on internal hops. Envoy copies it to <code>x-app-iap-jwt-assertion</code> with <code>OVERWRITE_IF_EXISTS_OR_ADD</code> + <code>keep_empty_value: true</code>.</li>
+    <li><b>Zero Auth Backdoors &amp; Fail-Fast JWT (I-06/I-07/I-08):</b> <code>scan-appsec</code> blocks 1-click/demo logins, <code>SKIP_AUTH</code>, <code>JWT_SECRET</code> fallbacks, <code>optionalAuthenticate</code>, and unverified <code>x-goog-authenticated-user-email</code>.</li>
+    <li><b>Admin Control Planes (I-04):</b> <code>scan-iac</code> catches exposed <code>/admin</code>, <code>KONG_ADMIN_LISTEN=0.0.0.0</code>, and <code>/actuator/env</code>. <b>Icons:</b> Official Google Cloud SVG set (<code>icons/manifest-gcp.json</code>).</li>
+  </ol>
+</div>
+
+<script>
+const svg = document.getElementById('wires');
+const NS = 'http://www.w3.org/2000/svg';
+const R = id => document.getElementById(id).getBoundingClientRect();
+const STY = {
+  solid:  { stroke: '#374151', mk: 'a-solid' },
+  red:    { stroke: '#dc2626', mk: 'a-red', dash: '7 5' },
+  purple: { stroke: '#6d28d9', mk: 'a-purple' },
+};
+function pt(r, side) {
+  return { r: [r.right, r.top + r.height / 2], l: [r.left, r.top + r.height / 2],
+           t: [r.left + r.width / 2, r.top], b: [r.left + r.width / 2, r.bottom] }[side];
+}
+function wire(a, b, { s = 'solid', from = 'r', to = 'l', mid = null, label = '', lx = null, ly = null } = {}) {
+  const [x1, y1] = pt(R(a), from), [x2, y2] = pt(R(b), to);
+  let d;
+  if ((from === 'r' || from === 'l') && (to === 'l' || to === 'r')) {
+    const xm = mid ?? (x1 + x2) / 2;
+    d = `M${x1},${y1} H${xm} V${y2} H${x2}`;
+  } else if ((from === 'b' || from === 't') && (to === 't' || to === 'b')) {
+    const ym = mid ?? (y1 + y2) / 2;
+    d = `M${x1},${y1} V${ym} H${x2} V${y2}`;
+  } else {
+    d = `M${x1},${y1} H${x2} V${y2}`;
+  }
+  const st = STY[s];
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', st.stroke);
+  p.setAttribute('stroke-width', '2.4'); p.setAttribute('marker-end', `url(#${st.mk})`);
+  p.setAttribute('data-wire', `${a}>${b}`);
+  if (st.dash) p.setAttribute('stroke-dasharray', st.dash);
+  svg.appendChild(p);
+  if (label) {
+    const tx = lx ?? (x1 + x2) / 2, ty = ly ?? Math.min(y1, y2) - 8;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('class', 'wl'); t.setAttribute('text-anchor', 'middle');
+    t.textContent = label;
+    svg.appendChild(t);
+    const bb = t.getBBox();
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', bb.x - 4); bg.setAttribute('y', bb.y - 1); bg.setAttribute('width', bb.width + 8); bg.setAttribute('height', bb.height + 2);
+    bg.setAttribute('rx', 3); bg.setAttribute('class', 'wl-bg');
+    svg.insertBefore(bg, t);
+  }
+}
+
+// Blocked attack paths
+wire('fuzzer', 'armor', { s: 'red', mid: 310, label: '403 Deny', lx: 310, ly: 190 });
+wire('direct_run', 'lb', { s: 'red', mid: 310, label: '404 Block', lx: 310, ly: 345 });
+
+// Legitimate path
+wire('user', 'iap', { mid: 310, label: 'HTTPS', lx: 310, ly: 550 });
+wire('armor', 'lb', { from: 'b', to: 't' });
+wire('lb', 'iap', { from: 'b', to: 't' });
+wire('iap', 'nginx', { mid: 635 });
+wire('iap', 'envoy', { mid: 635, label: 'IAP SA', lx: 635, ly: 445 });
+
+// Internal S2S
+wire('envoy', 'auth_svc', { s: 'purple', mid: 950, label: 'x-app-iap', lx: 950, ly: 325 });
+wire('envoy', 'biz_svc', { s: 'purple', mid: 950, label: 'OIDC S2S', lx: 950, ly: 495 });
+wire('auth_svc', 'biz_svc', { s: 'purple', from: 'b', to: 't', label: 'Verified JWT', lx: 1118, ly: 410 });
+wire('biz_svc', 'fw', { mid: 1270 });
+
+// Admin plane
+wire('pam', 'admin_idp', { s: 'purple', from: 't', to: 'b', label: 'IAP Tunnel', lx: 1730, ly: 370 });
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Area 4 · CI/CD Security Gates, Zero-Drift Rollout &amp; Mandiant IR Forensics</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #d1d5db;
+    --dev: #15803d; --dev-bg: #f0fdf4; --qa: #b45309; --qa-bg: #fffbeb; --prd: #b91c1c; --prd-bg: #fef2f2;
+    --net: #1e3a8a; --net-bg: #eff6ff; --shared: #6d28d9; --shared-bg: #f5f3ff;
+    --accent: #1a73e8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; height: 1015px; font-family: 'Google Sans', 'Roboto', 'Segoe UI', Arial, sans-serif; color: var(--ink); background: #fff; position: relative; overflow: hidden; }
+  .abs { position: absolute; }
+  header { left: 0; top: 0; width: 1920px; height: 74px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+  header h1 { font-size: 26px; font-weight: 600; }
+  header span { font-size: 16px; opacity: .92; }
+
+  .zone { border-radius: 14px; }
+  .zone > .zt { position: absolute; top: 12px; left: 18px; font-size: 17px; font-weight: 600; color: var(--muted); }
+  .ext { background: #ecfdf5; border: 1.5px solid #bbf7d0; }
+  .gcp { background: #f8fafc; border: 2px solid #e5e7eb; }
+  .gcp .zt { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+  .gcp .zt img { height: 24px; }
+  .gcp .zt small { font-weight: 400; color: var(--muted); font-size: 15px; }
+
+  .proj { border-radius: 12px; border: 2px solid; background: #fff; }
+  .proj .ph { position: absolute; top: 0; left: 0; right: 0; height: 38px; border-radius: 10px 10px 0 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 15px; font-weight: 600; color: #fff; }
+  .proj .ph .env { background: rgba(255,255,255,.22); padding: 2px 9px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; }
+  .proj .ph small { font-weight: 400; opacity: .9; font-size: 12.5px; margin-left: auto; }
+  .dev { border-color: var(--dev); background: var(--dev-bg); } .dev .ph { background: var(--dev); }
+  .qa  { border-color: var(--qa);  background: var(--qa-bg); }  .qa .ph  { background: var(--qa); }
+  .prd { border-color: var(--prd); background: var(--prd-bg); } .prd .ph { background: var(--prd); }
+  .shr { border-color: var(--shared); background: var(--shared-bg); } .shr .ph { background: var(--shared); }
+
+  .card { width: 215px; height: 86px; background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.18); display: flex; align-items: center; gap: 11px; padding: 0 11px; z-index: 2; }
+  .card img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
+  .card b { display: block; font-size: 14px; line-height: 1.2; }
+  .card i { display: block; font-style: normal; font-size: 11.8px; color: var(--muted); line-height: 1.28; margin-top: 2px; }
+  .tag { position: absolute; top: -10px; right: 8px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #1e3a8a; color: #fff; letter-spacing: .04em; }
+  .tag.live { background: #16a34a; }
+  .tag.ir { background: #b91c1c; }
+
+  svg#wires { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; }
+  .wl { font-size: 12px; fill: #374151; font-weight: 600; }
+  .wl-bg { fill: #fff; opacity: .94; }
+
+  .legend { left: 20px; top: 700px; width: 720px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .legend h3, .notes h3 { font-size: 17px; margin-bottom: 8px; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; font-size: 13px; }
+  .lg div { display: flex; align-items: center; gap: 10px; }
+  .ln { width: 44px; flex-shrink: 0; }
+  .notes { left: 760px; top: 700px; width: 1140px; height: 295px; border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 14px 20px; }
+  .notes ol { padding-left: 22px; font-size: 12.5px; line-height: 1.38; display: grid; gap: 5px; }
+  .notes li::marker { font-weight: 700; color: var(--accent); }
+  sup { font-size: 10.5px; font-weight: 700; color: var(--accent); margin-left: 2px; }
+</style>
+</head>
+<body>
+<header class="abs">
+  <h1>Area 4 · DevSecOps Supply Chain Gates, Zero-Drift Rollout &amp; Mandiant IR Forensics</h1>
+  <span>Invariants I-13, I-15 · Subcommands: scan-repo · gate · forensics · ir · report</span>
+</header>
+
+<!-- LEFT: SOURCE & CI GATES -->
+<div class="abs zone ext" style="left:20px;top:96px;width:580px;height:584px"><div class="zt">DevSecOps Pipeline &amp; Pre-Push / Pre-Deploy Gates</div></div>
+
+<div class="abs card" id="git" style="left:50px;top:165px"><span class="tag">I-13 · scan-secrets</span><img src="icons/iam.svg"><div><b>Private Git Repo</b><i>.gitignore · Push Protection<sup>1</sup></i></div></div>
+<div class="abs card" id="scan_static" style="left:50px;top:345px"><span class="tag">I-06..14 · scan-repo</span><img src="icons/security-command-center.svg"><div><b>Polyglot Static Gate</b><i>6 langs · fail-on-critical<sup>2</sup></i></div></div>
+<div class="abs card" id="tf_state" style="left:50px;top:525px"><span class="tag live">I-13 · scan-iac</span><img src="icons/cloud-storage.svg"><div><b>Remote GCS tfstate</b><i>Encrypted · 0 local state</i></div></div>
+
+<div class="abs card" id="wif" style="left:350px;top:165px"><span class="tag live">I-13 · audit-iam</span><img src="icons/workload-identity-pool.svg"><div><b>GitHub Actions WIF</b><i>OIDC · SHA-40 · 0 JSON keys</i></div></div>
+<div class="abs card" id="build" style="left:350px;top:345px"><span class="tag live">I-13 · scan-iac</span><img src="icons/cloud-build.svg"><div><b>Build SA != Deploy SA</b><i>Distroless · Trivy CVE scan<sup>3</sup></i></div></div>
+<div class="abs card" id="gate" style="left:350px;top:525px"><span class="tag live">I-15 · gate</span><img src="icons/binary-authorization.svg"><div><b>Go / No-Go Gate</b><i>scan-repo + audit-gcp = 0</i></div></div>
+
+<!-- RIGHT: GCP RUNTIME + IMMUTABLE SECURITY OPS -->
+<div class="abs zone gcp" style="left:625px;top:96px;width:1275px;height:584px">
+  <div class="zt"><img src="icons/google-cloud.svg"> <small>100% Zero-Drift Rollout Verification · Immutable Audit Trail · 6-Phase Mandiant Incident Response</small></div>
+</div>
+
+<!-- PRODUCTION RUNTIME -->
+<div class="abs proj prd" style="left:645px;top:148px;width:295px;height:512px">
+  <div class="ph"><span class="env">PRD</span> 100% Rollout</div>
+</div>
+<div class="abs card" id="prod_cr" style="left:685px;top:225px"><span class="tag live">I-15 · probe-edge</span><img src="icons/cloud-run.svg"><div><b>Cloud Run · 100%</b><i>Zero stale revisions<sup>4</sup></i></div></div>
+<div class="abs card" id="prod_gke" style="left:685px;top:385px"><span class="tag live">I-15 · audit-gke</span><img src="icons/google-kubernetes-engine.svg"><div><b>GKE · 100% Rollout</b><i>VAP + NetPol verified live</i></div></div>
+<div class="abs card" id="prod_sql" style="left:685px;top:540px"><span class="tag live">I-12 · audit-data</span><img src="icons/cloud-sql.svg"><div><b>Cloud SQL pgaudit</b><i>Query &amp; login trail active</i></div></div>
+
+<!-- SECURITY & FORENSICS PROJECT -->
+<div class="abs proj shr" style="left:965px;top:148px;width:915px;height:512px">
+  <div class="ph"><span class="env">SHR</span> sec-ops-audit · Detection, Forensics &amp; Posture Reporting <small>WORM Retention · TLP:AMBER</small></div>
+</div>
+
+<div class="abs card" id="audit_logs" style="left:995px;top:225px"><span class="tag live">I-15 · forensics</span><img src="icons/cloud-audit-logs.svg"><div><b>Data Access Logs</b><i>IAM · SM · GKE · Cloud SQL</i></div></div>
+<div class="abs card" id="worm" style="left:995px;top:385px"><span class="tag live">I-15 · audit-data</span><img src="icons/cloud-storage.svg"><div><b>WORM GCS Log Sink</b><i>Locked retention policy<sup>5</sup></i></div></div>
+<div class="abs card" id="alerts" style="left:995px;top:540px"><span class="tag live">I-15 · forensics</span><img src="icons/cloud-monitoring.svg"><div><b>11 High-Fidelity Alerts</b><i>pods.exec · off-GCP SA IP</i></div></div>
+
+<div class="abs card" id="scc" style="left:1315px;top:225px"><span class="tag live">I-15 · ir</span><img src="icons/security-command-center.svg"><div><b>Security Command Ctr</b><i>Event Threat Detection</i></div></div>
+<div class="abs card" id="forensics" style="left:1315px;top:385px"><span class="tag ir">I-15 · forensics</span><img src="icons/cloud-logging.svg"><div><b>6-Query Threat Hunt</b><i>Read-only Cloud Logging<sup>6</sup></i></div></div>
+<div class="abs card" id="ir_runbook" style="left:1315px;top:540px"><span class="tag ir">I-15 · ir</span><img src="icons/key-management-service.svg"><div><b>6-Phase Mandiant IR</b><i>Contain -&gt; Rotate -&gt; Sweep</i></div></div>
+
+<div class="abs card" id="report" style="left:1635px;top:385px"><span class="tag live">I-15 · report</span><img src="icons/cloud-monitoring.svg"><div><b>Posture Report (.md)</b><i>Delta + 4-Wave Zero-DT</i></div></div>
+
+<svg id="wires" width="1920" height="960">
+  <defs>
+    <marker id="a-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="a-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+  </defs>
+</svg>
+
+<div class="abs legend">
+  <h3>Legend · CI/CD Gate &amp; Incident Response Flow</h3>
+  <div class="lg">
+    <div><span class="tag" style="position:static">I-13 · scan-*</span>Pre-commit / CI static gate</div>
+    <div><span class="tag live" style="position:static">I-15 · gate/report</span>Live posture gate &amp; Delta report</div>
+    <div><span class="tag ir" style="position:static">I-15 · ir/forensics</span>Mandiant read-only hunt &amp; IR</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#374151" stroke-width="2.5" marker-end="url(#a-solid)"/></svg>Build, gate &amp; 100% rollout pipeline</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a-blue)"/></svg>Immutable audit logs &amp; SIEM signals</div>
+    <div><svg class="ln" height="14"><line x1="0" y1="7" x2="40" y2="7" stroke="#dc2626" stroke-width="2.5" marker-end="url(#a-red)"/></svg>Incident containment, rotation &amp; report</div>
+  </div>
+</div>
+
+<div class="abs notes">
+  <h3>Area 4 · Reference Scenario &amp; What the Skill Validates</h3>
+  <ol>
+    <li><b>Git &amp; Terraform Hygiene (I-13):</b> Private repos by default + <code>templates/secure-gitignore-gcp</code>. <code>scan-secrets</code> blocks <code>.env</code>, <code>.tfstate*</code>, <code>.terraform/</code>, PEM keys, SA JSON, and hardcoded DB URIs.</li>
+    <li><b>Polyglot Pre-Push Gate (I-06..I-14):</b> <code>gcp-sec.sh scan-repo --fail-on-critical</code> exits with code <code>2</code> on any CRITICAL finding across Node.js, Python, Go, Java, Rust, .NET Core, Terraform, K8s, Docker, and Nginx.</li>
+    <li><b>CI/CD Least Privilege (I-13):</b> Build SA can only push images; Deploy SA can only deploy revisions (never read prod secrets or <code>pods/exec</code>); GitHub Actions use WIF + SHA-40 pinned tags.</li>
+    <li><b>Zero Deployment Drift (I-15):</b> A security commit is never "done" until 100% of affected Cloud Run/GKE services run the patched revision and pass live <code>probe-edge</code> + <code>audit-gcp</code> verification.</li>
+    <li><b>Tamper-Proof Audit Trail (I-15):</b> Data Access Audit Logs export to a separate Security project bucket with locked WORM retention so compromised app identities cannot erase forensic logs.</li>
+    <li><b>Mandiant Threat Hunt &amp; Reporting (I-15):</b> <code>gcp-sec.sh forensics</code> hunts 6 high-fidelity attack signals; <code>report</code> generates a TLP:AMBER Markdown Delta scorecard + 4-Wave Zero-Downtime plan. <b>Icons:</b> Official GCP SVG set.</li>
+  </ol>
+</div>
+
+<script>
+const svg = document.getElementById('wires');
+const NS = 'http://www.w3.org/2000/svg';
+const R = id => document.getElementById(id).getBoundingClientRect();
+const STY = {
+  solid:  { stroke: '#374151', mk: 'a-solid' },
+  red:    { stroke: '#dc2626', mk: 'a-red' },
+  purple: { stroke: '#6d28d9', mk: 'a-purple' },
+  blue:   { stroke: '#2563eb', mk: 'a-blue', dash: '7 5' },
+};
+function pt(r, side) {
+  return { r: [r.right, r.top + r.height / 2], l: [r.left, r.top + r.height / 2],
+           t: [r.left + r.width / 2, r.top], b: [r.left + r.width / 2, r.bottom] }[side];
+}
+function wire(a, b, { s = 'solid', from = 'r', to = 'l', mid = null, label = '', lx = null, ly = null } = {}) {
+  const [x1, y1] = pt(R(a), from), [x2, y2] = pt(R(b), to);
+  let d;
+  if ((from === 'r' || from === 'l') && (to === 'l' || to === 'r')) {
+    const xm = mid ?? (x1 + x2) / 2;
+    d = `M${x1},${y1} H${xm} V${y2} H${x2}`;
+  } else if ((from === 'b' || from === 't') && (to === 't' || to === 'b')) {
+    const ym = mid ?? (y1 + y2) / 2;
+    d = `M${x1},${y1} V${ym} H${x2} V${y2}`;
+  } else {
+    d = `M${x1},${y1} H${x2} V${y2}`;
+  }
+  const st = STY[s];
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', st.stroke);
+  p.setAttribute('stroke-width', '2.4'); p.setAttribute('marker-end', `url(#${st.mk})`);
+  p.setAttribute('data-wire', `${a}>${b}`);
+  if (st.dash) p.setAttribute('stroke-dasharray', st.dash);
+  svg.appendChild(p);
+  if (label) {
+    const tx = lx ?? (x1 + x2) / 2, ty = ly ?? Math.min(y1, y2) - 8;
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx); t.setAttribute('y', ty); t.setAttribute('class', 'wl'); t.setAttribute('text-anchor', 'middle');
+    t.textContent = label;
+    svg.appendChild(t);
+    const bb = t.getBBox();
+    const bg = document.createElementNS(NS, 'rect');
+    bg.setAttribute('x', bb.x - 4); bg.setAttribute('y', bb.y - 1); bg.setAttribute('width', bb.width + 8); bg.setAttribute('height', bb.height + 2);
+    bg.setAttribute('rx', 3); bg.setAttribute('class', 'wl-bg');
+    svg.insertBefore(bg, t);
+  }
+}
+
+// Left CI/CD pipeline
+wire('git', 'scan_static', { from: 'b', to: 't' });
+wire('git', 'wif', { s: 'purple', label: 'OIDC', lx: 308, ly: 196 });
+wire('scan_static', 'build', { label: 'PASS', lx: 308, ly: 376 });
+wire('tf_state', 'gate', { s: 'purple', label: 'IaC', lx: 308, ly: 556 });
+wire('wif', 'build', { s: 'purple', from: 'b', to: 't' });
+wire('build', 'gate', { from: 'b', to: 't' });
+
+// Gate -> 100% Prod Rollout
+wire('gate', 'prod_cr', { mid: 612 });
+wire('gate', 'prod_gke', { mid: 612, label: 'GO', lx: 612, ly: 490 });
+
+// Prod -> Immutable Audit Logs
+wire('prod_cr', 'audit_logs', { s: 'blue', label: 'Logs', lx: 948, ly: 256 });
+wire('prod_gke', 'audit_logs', { s: 'blue', mid: 948 });
+wire('prod_sql', 'audit_logs', { s: 'blue', mid: 948 });
+
+// Sec-Ops Detection & IR Loop
+wire('audit_logs', 'worm', { s: 'blue', from: 'b', to: 't' });
+wire('worm', 'alerts', { s: 'blue', from: 'b', to: 't' });
+wire('audit_logs', 'scc', { s: 'blue' });
+wire('alerts', 'forensics', { s: 'red', mid: 1265 });
+wire('scc', 'forensics', { s: 'red', from: 'b', to: 't' });
+wire('forensics', 'ir_runbook', { s: 'red', from: 'b', to: 't' });
+wire('forensics', 'report', { s: 'solid', label: 'Evidence', lx: 1582, ly: 416 });
+wire('ir_runbook', 'report', { s: 'red', mid: 1582 });
+</script>
+</body>
+</html>
