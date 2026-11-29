@@ -1,17 +1,18 @@
 ---
 name: gcp-fullstack-security
 description: >-
-  Exhaustive Security-by-Design & DevSecOps skill for Full-Stack software development on Google Cloud Platform (GCP)
-  covering Frontend, Gateways (Envoy/Nginx/Kong), Microservices/APIs, Multi-Tenant Auth/RBAC/IAP, Secret Management & KMS,
-  AI/LLM Agents & Sandboxes, SSRF, Cloud Run, GKE, Cloud SQL, GCS, Cloud Armor, IAM, Terraform, Docker, CI/CD, Git Hygiene,
-  and Mandiant-grade Incident Response. Includes 14 modular subcommands (scan-repo, scan-secrets, scan-appsec, scan-iac,
-  audit-gcp, audit-iam, audit-perimeter, audit-gke, audit-data, probe-edge, forensics, gate, report, ir) and generates
-  mandatory Markdown Security Posture & Resolution Strategy reports after major changes or on demand. Activate ALWAYS when
+  Exhaustive polyglot Security-by-Design & DevSecOps skill for Full-Stack software development on Google Cloud Platform
+  (GCP) across Node.js/TypeScript, Python, Go, Java (Spring Boot), Rust, and .NET Core — covering Frontend, Gateways
+  (Envoy/Nginx/Kong), Microservices/APIs, Multi-Tenant Auth/RBAC/IAP, Secret Management & KMS, AI/LLM Agents & Sandboxes,
+  SSRF, Cloud Run, GKE, Cloud SQL, GCS, Cloud Armor, IAM, Terraform, Docker, CI/CD, Git Hygiene, and Mandiant-grade
+  Incident Response. Includes 14 modular subcommands (scan-repo, scan-secrets, scan-appsec, scan-iac, audit-gcp,
+  audit-iam, audit-perimeter, audit-gke, audit-data, probe-edge, forensics, gate, report, ir) and generates mandatory
+  Markdown Security Posture & Resolution Strategy reports after major changes or on demand. Activate ALWAYS when
   designing, scaffolding, coding, reviewing, auditing, hardening, or deploying any full-stack web app, API, microservice,
   AI agent, IaC/Terraform, Docker container, or infrastructure on GCP, or whenever the user requests a targeted security
   analysis, posture report, vulnerability remediation, auth/secrets/sandbox implementation, or production release gate.
 metadata:
-  version: 1.2.0
+  version: 1.3.0
   author: https://github.com/develasquez
   scope: full-stack-gcp-devsecops
   frameworks:
@@ -98,13 +99,14 @@ Load **only** the references relevant to the active task or subcommand before de
 | [references/06-git-cicd-iac-supplychain.md](./references/06-git-cicd-iac-supplychain.md) | Creating GitHub repos, writing Terraform or Dockerfiles, configuring Cloud Build / GitHub Actions, managing monorepos/polyrepos, or planning rollouts. |
 | [references/07-logging-detection-incident-response.md](./references/07-logging-detection-incident-response.md) | Configuring Cloud Audit Logs, SIEM alerts, Security Command Center, or responding to suspected intrusions, credential leaks, or Mandiant-grade forensic hunts. |
 | [references/08-security-posture-reporting.md](./references/08-security-posture-reporting.md) | **MANDATORY** after any major change (architecture, auth, secrets, IAM, perimeter, GKE, Cloud SQL, security rollout, or post-incident) or when the user invokes `report`. |
+| [references/09-multilang-runtime-security.md](./references/09-multilang-runtime-security.md) | Whenever building, auditing, or hardening services in **Python**, **Go**, **Java (Spring Boot)**, **Rust**, **.NET Core**, or **Node.js** (JWT/IAP, socket-level SSRF, safe SQL/deserialization/subprocess, GCP ADC SDKs, supply chain). |
 
 ### Ready-to-Use Checklists & Hardened Templates
 - **Pre-Deploy Security Gate (Go/No-Go)**: [checklists/pre-deploy-security-gate.md](./checklists/pre-deploy-security-gate.md)
 - **Incident Containment & Rotation Runbook**: [checklists/incident-containment-rotation.md](./checklists/incident-containment-rotation.md)
 - **Hardened Templates (`templates/`)**:
   - [secure-gitignore-gcp](./templates/secure-gitignore-gcp)
-  - [secure-dockerfile.node](./templates/secure-dockerfile.node)
+  - Distroless / Chiseled Non-Root Dockerfiles: [node](./templates/secure-dockerfile.node), [python](./templates/secure-dockerfile.python), [go](./templates/secure-dockerfile.go), [java](./templates/secure-dockerfile.java), [rust](./templates/secure-dockerfile.rust), [dotnet](./templates/secure-dockerfile.dotnet)
   - [envoy-iap-forwarding.yaml](./templates/envoy-iap-forwarding.yaml)
   - [nginx-behind-gcp-lb.conf](./templates/nginx-behind-gcp-lb.conf)
   - [gke-default-deny-netpol.yaml](./templates/gke-default-deny-netpol.yaml)

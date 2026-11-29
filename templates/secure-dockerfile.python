@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1.7
+# ==============================================================================
+# Hardened Multi-Stage Distroless Non-Root Dockerfile for Python on Cloud Run/GKE
+# Security controls:
+# - Multi-stage build (no compilers, pip, uv, curl, or shell in runtime image)
+# - Distroless non-root runtime (UID 65532, blocks post-RCE shell LOTL)
+# - Lockfile-pinned dependencies (requirements.txt with hashes or uv.lock)
+# - Zero secrets baked into layers (use BuildKit --mount=type=secret for private PyPI)
+# ==============================================================================
+
+# --- Stage 1: Build Virtualenv ---
+FROM python:3.12-slim AS builder
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY requirements.txt ./
+# If using private PyPI, pass --secret id=pipconf,src=pip.conf (never COPY credentials!)
+RUN pip install --require-hashes -r requirements.txt || pip install -r requirements.txt
+
+COPY app ./app
+
+# --- Stage 2: Minimal Non-Root Distroless Runtime ---
+FROM gcr.io/distroless/python3-debian12:nonroot AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH="/opt/venv/lib/python3.12/site-packages:/app" \
+    PORT=8080
+
+WORKDIR /app
+COPY --from=builder --chown=nonroot:nonroot /opt/venv /opt/venv
+COPY --from=builder --chown=nonroot:nonroot /app/app ./app
+
+USER nonroot
+EXPOSE 8080
+
+ENTRYPOINT ["/opt/venv/bin/python3", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]

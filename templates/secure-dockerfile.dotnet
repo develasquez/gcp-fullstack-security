@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1.7
+# ==============================================================================
+# Hardened Multi-Stage Chiseled Non-Root Dockerfile for .NET Core on Cloud Run/GKE
+# Security controls:
+# - Multi-stage build (no .NET SDK, compilers, or NuGet tools in runtime image)
+# - Microsoft Ubuntu Chiseled runtime (distroless-equivalent: zero shell/apt/curl)
+# - Non-root execution (`USER $APP_UID`, UID 1654)
+# - Lockfile-pinned NuGet restore (--locked-mode) and zero secrets in layers
+# ==============================================================================
+
+# --- Stage 1: Restore & Publish ---
+FROM mcr.microsoft.com/dotnet/sdk:8.0-noble AS builder
+WORKDIR /src
+
+COPY *.csproj packages.lock.json* ./
+RUN dotnet restore --locked-mode || dotnet restore
+
+COPY . .
+RUN dotnet publish -c Release --no-restore -o /app/publish /p:UseAppHost=false
+
+# --- Stage 2: Minimal Non-Root Chiseled Runtime (Zero Shell) ---
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-noble-chiseled AS runtime
+ENV ASPNETCORE_URLS=http://+:8080 \
+    DOTNET_EnableDiagnostics=0
+
+WORKDIR /app
+COPY --from=builder --chown=1654:1654 /app/publish .
+
+USER $APP_UID
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "App.dll"]

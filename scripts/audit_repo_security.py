@@ -52,14 +52,19 @@ SKIP_DIRS = {
 }
 
 TEXT_EXTENSIONS = {
-    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".py", ".go", ".java", ".rb",
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte",
+    ".py", ".go", ".java", ".kt", ".rs", ".cs", ".rb",
     ".sh", ".bash", ".zsh", ".yaml", ".yml", ".json", ".tf", ".tfvars", ".hcl",
     ".html", ".htm", ".css", ".conf", ".tpl", ".env", ".sql", ".md", ".txt",
-    ".toml", ".ini", ".cfg", ".dockerfile",
+    ".toml", ".ini", ".cfg", ".properties", ".xml", ".csproj", ".gradle", ".dockerfile",
 }
 
-CODE_EXTENSIONS = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte", ".py", ".go", ".sh", ".bash", ".html", ".htm"}
-IAC_EXTENSIONS = {".tf", ".tfvars", ".hcl", ".yaml", ".yml", ".sh", ".bash", ".tpl", ".json"}
+CODE_EXTENSIONS = {
+    ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".vue", ".svelte",
+    ".py", ".go", ".java", ".kt", ".rs", ".cs",
+    ".sh", ".bash", ".html", ".htm",
+}
+IAC_EXTENSIONS = {".tf", ".tfvars", ".hcl", ".yaml", ".yml", ".sh", ".bash", ".tpl", ".json", ".properties"}
 DOC_EXTENSIONS = {".md", ".txt"}
 
 
@@ -140,8 +145,12 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
     (
         "CRITICAL",
         "RCE-UNSAFE-DESERIALIZATION",
-        re.compile(r"\b(?:pickle\.loads|marshal\.loads|yaml\.load\s*\([^)]*(?!SafeLoader)|unserialize\s*\()"),
-        "Unsafe deserialization (`pickle.loads` / `yaml.load` without SafeLoader / `unserialize`) — RCE risk",
+        re.compile(
+            r"(?:\b(?:pickle\.loads|marshal\.loads|yaml\.load\s*\([^)]*(?!SafeLoader)|unserialize\s*\()|"
+            r"\b(?:ObjectInputStream|XMLDecoder)\b|\bXStream\s*\(\s*\)\.fromXML|"
+            r"\b(?:BinaryFormatter|SoapFormatter|LosFormatter)\b|TypeNameHandling\.(?:All|Auto|Objects|Arrays)\b)"
+        ),
+        "Unsafe deserialization (Python pickle/yaml.load, Java ObjectInputStream/XMLDecoder/XStream, .NET BinaryFormatter/TypeNameHandling, Node unserialize) — RCE risk",
     ),
     (
         "CRITICAL",
@@ -214,27 +223,37 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         re.compile(
             r"(?:\b(?:JWT_SECRET|JWT_PRIVATE_KEY|SESSION_SECRET|COOKIE_SECRET|KMS_MASTER_KEY|ENCRYPTION_KEY|SIGNING_SECRET|AUTH_SECRET|NEXTAUTH_SECRET|APP_SECRET|TOKEN_SECRET)\s*(?:\|\||\?\?|:-)\s*['\"][^'\"]+['\"]|"
             r"\bos\.(?:getenv|environ\.get)\s*\(\s*['\"](?:JWT_SECRET|SESSION_SECRET|KMS_MASTER_KEY|ENCRYPTION_KEY|AUTH_SECRET|SECRET_KEY)['\"]\s*,\s*['\"][^'\"]+['\"]|"
+            r"\b(?:std::)?env::var\s*\(\s*['\"](?:JWT_SECRET|SESSION_SECRET|KMS_MASTER_KEY|ENCRYPTION_KEY|AUTH_SECRET)['\"]\s*\)\.unwrap_or(?:_else)?\s*\([^)]*['\"][^'\"]+['\"]|"
+            r"@Value\s*\(\s*['\"]\$\{(?:jwt\.secret|security\.jwt\.secret|app\.jwt\.secret|kms\.master\.key):[^}'\"]+\}['\"]\s*\)|"
+            r"Configuration\s*\[\s*['\"](?:Jwt:Key|Jwt:Secret|Auth:Secret)['\"]\s*\]\s*\?\?\s*['\"][^'\"]+['\"]|"
             r"default_development_secret)",
             re.IGNORECASE,
         ),
-        "Predictable signing/encryption secret fallback detected — must fail-fast in production",
+        "Predictable signing/encryption secret fallback detected (Node/Python/Go/Java/Rust/.NET/Shell) — must fail-fast in production",
     ),
     (
         "CRITICAL",
         "AUTH-JWT-UNVERIFIED-OR-ALG-NONE",
         re.compile(
-            r"(?:\bjwt\.decode\s*\(|algorithms\s*[:=]\s*\[[^\]]*['\"]none['\"]|verify_signature['\"]?\s*[:=]\s*False|ignoreExpiration\s*:\s*true)",
+            r"(?:(?!.*algorithms)\bjwt\.decode\s*\(|"
+            r"algorithms\s*[:=]\s*\[[^\]]*['\"]none['\"]|"
+            r"verify_signature['\"]?\s*[:=]\s*False|"
+            r"ignoreExpiration\s*:\s*true|"
+            r"\bjwt\.ParseUnverified\s*\(|jwt\.SigningMethodNone\b|"
+            r"\bdangerous_insecure_decode\b|\binsecure_disable_signature_validation\b|"
+            r"\bValidateIssuerSigningKey\s*=\s*false\b|\bRequireSignedTokens\s*=\s*false\b|\bValidateLifetime\s*=\s*false\b)",
             re.IGNORECASE,
         ),
-        "Unverified JWT decode / `alg: none` / disabled signature or expiration check — use pinned `jwt.verify()`",
+        "Unverified JWT decode / `alg: none` / disabled signature or expiration verification (Node/Python/Go/Rust/.NET)",
     ),
     (
         "CRITICAL",
         "AUTH-OPTIONAL-MIDDLEWARE",
         re.compile(
-            r"\b(?:optionalAuthenticate|optionalAuth|maybeAuth|softAuth|tryAuthenticate|authOptional|skipAuthMiddleware)\b"
+            r"(?:\b(?:optionalAuthenticate|optionalAuth|maybeAuth|softAuth|tryAuthenticate|authOptional|skipAuthMiddleware)\b|"
+            r"(?:antMatchers|requestMatchers)\s*\([^)]*['\"](?:/admin|/api/secrets|/actuator)[^)]*\)\.permitAll\s*\()"
         ),
-        "Permissive optional auth middleware detected — verify route does not expose sensitive data/mutations (use strict `authenticate`)",
+        "Permissive optional auth middleware or public `.permitAll()` on sensitive route — enforce strict authentication",
     ),
     (
         "HIGH",
@@ -259,10 +278,11 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         "SECRET-PROCESS-ENV-FALLBACK",
         re.compile(
             r"(?:process\.env\s*\[\s*[A-Za-z0-9_]*(?:secret|key|name|var|env)[A-Za-z0-9_]*\s*\]|"
-            r"os\.(?:getenv|environ\.get)\s*\(\s*[A-Za-z0-9_]*(?:secret|key|name)[A-Za-z0-9_]*\s*(?:,|\)))",
+            r"os\.(?:getenv|environ\.get|Getenv)\s*\(\s*[A-Za-z0-9_]*(?:secret|key|name)[A-Za-z0-9_]*\s*(?:,|\))|"
+            r"(?:System\.getenv|Environment\.GetEnvironmentVariable|(?:std::)?env::var)\s*\(\s*[A-Za-z0-9_]*(?:secret|key|name)[A-Za-z0-9_]*\s*\))",
             re.IGNORECASE,
         ),
-        "Dynamic host env lookup (`process.env[var]` / `os.getenv(var)`) — risk of host secret exfiltration via tenant placeholders",
+        "Dynamic host env lookup (`process.env`/`os.getenv`/`os.Getenv`/`System.getenv`/`env::var`/`Environment.GetEnvironmentVariable`) — risk of host secret exfiltration",
     ),
     (
         "HIGH",
@@ -278,7 +298,9 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         "APPSEC-SSRF-UNSAFE-URL",
         re.compile(
             r"(?:169\.254\.169\.254|metadata\.google\.internal|"
-            r"\b(?:fetch|axios(?:\.(?:get|post|put|delete|request))?|requests\.(?:get|post|put|delete|request))\s*\(\s*(?:req\.(?:body|query|params)|request\.(?:args|json|form))\.)",
+            r"\b(?:fetch|axios(?:\.(?:get|post|put|delete|request))?|requests\.(?:get|post|put|delete|request)|httpx\.(?:get|post|put|delete))\s*\(\s*(?:req\.(?:body|query|params)|request\.(?:args|json|form))\.|"
+            r"\bhttp\.(?:Get|Post)\s*\(\s*r\.URL\.Query\(\)|"
+            r"\breqwest::get\s*\(\s*&?(?:query|params|payload)\.)",
             re.IGNORECASE,
         ),
         "Potential SSRF vector (direct metadata reference or unvalidated user-controlled URL passed straight to HTTP client)",
@@ -287,10 +309,14 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         "HIGH",
         "APPSEC-SQL-INJECTION",
         re.compile(
-            r"(?:\.(?:query|raw|execute)\s*\(\s*(?:`[^`]*(?:SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{|f['\"][^'\"]*(?:SELECT|INSERT|UPDATE|DELETE)\b[^'\"]*\{))",
+            r"(?:\.(?:query|raw|execute)\s*\(\s*(?:`[^`]*(?:SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{|f['\"][^'\"]*(?:SELECT|INSERT|UPDATE|DELETE)\b[^'\"]*\{)|"
+            r"\b(?:Query|Exec|QueryRow|QueryContext|ExecContext)\s*\([^)]*fmt\.Sprintf\s*\(\s*['\"`][^'\"`]*(?:SELECT|INSERT|UPDATE|DELETE)\b|"
+            r"\b(?:executeQuery|executeUpdate|createNativeQuery|jdbcTemplate\.query)\s*\(\s*['\"][^'\"]*(?:SELECT|INSERT|UPDATE|DELETE)\b[^'\"]*['\"]\s*\+|"
+            r"\bsqlx::query(?:_as)?\s*\(\s*&?\s*format!\s*\(\s*['\"][^'\"]*(?:SELECT|INSERT|UPDATE|DELETE)\b|"
+            r"\b(?:FromSqlRaw|ExecuteSqlRaw|SqlCommand)\s*\(\s*\$\"[^\"]*(?:SELECT|INSERT|UPDATE|DELETE)\b)",
             re.IGNORECASE,
         ),
-        "String-interpolated SQL query detected — use parameterized queries (`$1`, `?`, `%s`) to prevent SQL Injection",
+        "String-interpolated/concatenated SQL query detected (Node/Python/Go/Java/Rust/.NET) — use parameterized queries",
     ),
     (
         "HIGH",
@@ -298,10 +324,14 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         re.compile(
             r"(?:origin\s*:\s*(?:['\"]\*['\"]|true)\s*,?.{0,80}credentials\s*:\s*true|"
             r"credentials\s*:\s*true\s*,?.{0,80}origin\s*:\s*(?:['\"]\*['\"]|true)|"
-            r"allow_origins\s*=\s*\[\s*['\"]\*['\"]\s*\].{0,80}allow_credentials\s*=\s*True)",
+            r"allow_origins\s*=\s*\[\s*['\"]\*['\"]\s*\].{0,80}allow_credentials\s*=\s*True|"
+            r"AllowAllOrigins\s*:\s*true.{0,80}AllowCredentials\s*:\s*true|"
+            r"@CrossOrigin\s*\([^)]*origins\s*=\s*['\"]\*['\"][^)]*allowCredentials\s*=\s*['\"]true['\"]|"
+            r"CorsLayer::permissive\s*\(\s*\)|allow_origin\s*\(\s*Any\s*\).{0,80}allow_credentials\s*\(\s*true\s*\)|"
+            r"(?:AllowAnyOrigin\s*\(\s*\)|SetIsOriginAllowed\s*\([^)]*=>\s*true\s*\)).{0,80}AllowCredentials\s*\(\s*\))",
             re.IGNORECASE,
         ),
-        "Insecure CORS: wildcard `*` or reflected `origin: true` combined with `credentials: true`",
+        "Insecure CORS: wildcard/permissive origin combined with credentials (Node/Python/Go/Java/Rust/.NET)",
     ),
     (
         "HIGH",
@@ -310,10 +340,14 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
             r"(?:\b(?:exec|execSync)\s*\(\s*(?:`[^`]*\$\{|['\"][^'\"]*['\"]\s*\+)|"
             r"\b(?:spawn|spawnSync|execFile)\s*\([^)]*shell\s*:\s*true|"
             r"\bsubprocess\.(?:run|Popen|call|check_output|check_call)\s*\([^)]*shell\s*=\s*True|"
-            r"\bos\.system\s*\()",
+            r"\bos\.(?:system|popen)\s*\(|"
+            r"\bexec\.Command(?:Context)?\s*\([^)]*['\"](?:/bin/)?(?:sh|bash)['\"]\s*,\s*['\"]-c['\"]|"
+            r"\bRuntime\.getRuntime\s*\(\s*\)\.exec\s*\(|"
+            r"\bCommand::new\s*\(\s*['\"](?:/bin/)?(?:sh|bash|cmd)['\"]\s*\)|"
+            r"\bUseShellExecute\s*=\s*true\b)",
             re.IGNORECASE,
         ),
-        "Potential OS Command Injection (`exec` interpolation, `shell: true`/`shell=True`, or `os.system`) — use arg arrays with `shell=False`",
+        "Potential OS Command Injection (Node/Python/Go/Java/Rust/.NET shell invocation) — pass arg arrays directly with shell disabled",
     ),
     (
         "HIGH",
@@ -334,17 +368,35 @@ CODE_PATTERNS: List[Tuple[str, str, re.Pattern[str], str]] = [
         "TLS-REJECT-UNAUTHORIZED-FALSE",
         re.compile(
             r"(?:rejectUnauthorized\s*:\s*false|NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['\"]?0|"
-            r"InsecureSkipVerify\s*:\s*true|\bverify\s*=\s*False\b|\bcurl\b[^\n]*\s(?:-k|--insecure)\b)"
+            r"InsecureSkipVerify\s*:\s*true|\bverify\s*=\s*False\b|"
+            r"\b(?:TrustAllStrategy|NoopHostnameVerifier|ALLOW_ALL_HOSTNAME_VERIFIER)\b|"
+            r"\bdanger_accept_invalid_(?:certs|hostnames)\s*\(\s*true\s*\)|"
+            r"\bDangerousAcceptAnyServerCertificateValidator\b|"
+            r"ServerCertificateCustomValidationCallback\s*=\s*[^;\n]*=>\s*true\b|"
+            r"\bcurl\b[^\n]*\s(?:-k|--insecure)\b)"
         ),
-        "TLS certificate verification disabled (`rejectUnauthorized: false` / `verify=False` / `InsecureSkipVerify` / `curl -k`) — vulnerable to MITM",
+        "TLS certificate verification disabled (Node/Python/Go/Java/Rust/.NET/curl) — vulnerable to MITM",
+    ),
+    (
+        "HIGH",
+        "CRYPTO-WEAK-PASSWORD-HASH",
+        re.compile(
+            r"(?:\bhashlib\.(?:md5|sha1)\s*\([^)]*pass|"
+            r"\b(?:MD5|SHA1)\.Create\s*\(\s*\).{0,60}pass|"
+            r"MessageDigest\.getInstance\s*\(\s*['\"](?:MD5|SHA-?1)['\"]\s*\).{0,60}pass|"
+            r"\b(?:md5|sha1)\.Sum\s*\([^)]*pass|"
+            r"createHash\s*\(\s*['\"](?:md5|sha1)['\"]\s*\).{0,60}pass)",
+            re.IGNORECASE,
+        ),
+        "Weak hash algorithm (MD5/SHA-1) used on password — use Argon2id or bcrypt (cost >= 12)",
     ),
     (
         "HIGH",
         "CRYPTO-TIMING-COMPARE",
         re.compile(
-            r"\b(?:signature|hmac|digest|webhookSig|expectedSig)\s*={2,3}\s*(?!(?:null|undefined|true|false|None|['\"]['\"])\b)[a-zA-Z0-9_.\[\]]+"
+            r"\b(?:signature|hmac|digest|webhookSig|expectedSig)\s*={2,3}\s*(?!(?:null|undefined|true|false|None|nil|['\"]['\"])\b)[a-zA-Z0-9_.\[\]]+"
         ),
-        "Non-constant-time signature/HMAC comparison (`==`/`===`) — use `crypto.timingSafeEqual` / `hmac.compare_digest`",
+        "Non-constant-time signature/HMAC comparison (`==`/`===`) — use `timingSafeEqual` / `hmac.compare_digest` / `subtle.ConstantTimeCompare` / `MessageDigest.isEqual` / `FixedTimeEquals`",
     ),
 ]
 
