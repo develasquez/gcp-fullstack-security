@@ -1,0 +1,52 @@
+# ==============================================================================
+# Hardened Envoy HTTP Route Snippet for Google Cloud IAP Behind Cloud Run
+# ==============================================================================
+# Problem: Cloud Run GFE strips `x-goog-iap-jwt-assertion` on internal HTTPS hops
+# between Envoy Gateway and internal Cloud Run microservices.
+#
+# Solution:
+# 1. Copy `%REQ(x-goog-iap-jwt-assertion)%` into a custom internal header
+#    (e.g. `x-app-iap-jwt-assertion`) using `OVERWRITE_IF_EXISTS_OR_ADD` AND
+#    `keep_empty_value: true`.
+# 2. Because `OVERWRITE_IF_EXISTS_OR_ADD` + `keep_empty_value: true` is enforced,
+#    any spoofed `x-app-iap-jwt-assertion` sent by an external attacker is ALWAYS
+#    overwritten with either the genuine IAP JWT or an empty string!
+# 3. Backend MUST still cryptographically verify the ES256 signature against
+#    https://www.gstatic.com/iap/verify/public_key-jwk, iss, exp AND strict IAP_AUDIENCE.
+# ==============================================================================
+
+request_headers_to_add:
+  - header:
+      key: "x-app-iap-jwt-assertion"
+      value: "%REQ(x-goog-iap-jwt-assertion)%"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD
+    keep_empty_value: true
+  - header:
+      key: "x-forwarded-proto"
+      value: "https"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD
+
+# Strip internal debug/server headers on outbound responses
+response_headers_to_remove:
+  - "x-powered-by"
+  - "server"
+  - "x-envoy-upstream-service-time"
+
+# Security headers enforced at the gateway edge
+response_headers_to_add:
+  - header:
+      key: "Strict-Transport-Security"
+      value: "max-age=63072000; includeSubDomains; preload"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD
+  - header:
+      key: "X-Content-Type-Options"
+      value: "nosniff"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD
+  - header:
+      key: "X-Frame-Options"
+      value: "DENY"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD
+  - header:
+      key: "Referrer-Policy"
+      value: "strict-origin-when-cross-origin"
+    append_action: OVERWRITE_IF_EXISTS_OR_ADD

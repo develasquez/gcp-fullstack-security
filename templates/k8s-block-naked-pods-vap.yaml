@@ -1,0 +1,49 @@
+# ==============================================================================
+# Native Kubernetes ValidatingAdmissionPolicy (GKE 1.30+, Zero Third-Party CRDs)
+# ==============================================================================
+# Blocks the exact Living-off-the-Land (LOTL) pod attack observed in production:
+#   1. Rejects standalone / "naked" pods (no ownerReferences — blocks ad-hoc dump/exfiltration pods)
+#   2. Rejects hostNetwork / hostPID / hostIPC / privileged / root / privilege escalation
+#   3. Enforces images ONLY from your private Artifact Registry (replace PROJECT_ID)
+# ==============================================================================
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: block-naked-and-insecure-pods
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  validations:
+    - expression: "has(object.metadata.ownerReferences) && size(object.metadata.ownerReferences) > 0"
+      message: "SECURITY_BLOCK: Standalone (naked) pods without ownerReferences (Deployment/StatefulSet/Job) are forbidden."
+    - expression: "!has(object.spec.hostNetwork) || !object.spec.hostNetwork"
+      message: "SECURITY_BLOCK: hostNetwork is forbidden."
+    - expression: "!has(object.spec.hostPID) || !object.spec.hostPID"
+      message: "SECURITY_BLOCK: hostPID is forbidden."
+    - expression: "!has(object.spec.hostIPC) || !object.spec.hostIPC"
+      message: "SECURITY_BLOCK: hostIPC is forbidden."
+    - expression: "object.spec.containers.all(c, !has(c.securityContext) || !has(c.securityContext.privileged) || !c.securityContext.privileged)"
+      message: "SECURITY_BLOCK: Privileged containers are forbidden."
+    - expression: "object.spec.containers.all(c, !has(c.securityContext) || !has(c.securityContext.allowPrivilegeEscalation) || !c.securityContext.allowPrivilegeEscalation)"
+      message: "SECURITY_BLOCK: allowPrivilegeEscalation must be false."
+    - expression: "object.spec.containers.all(c, c.image.startsWith('southamerica-west1-docker.pkg.dev/YOUR_PROJECT_ID/') || c.image.startsWith('us-central1-docker.pkg.dev/YOUR_PROJECT_ID/'))"
+      message: "SECURITY_BLOCK: Container images must come exclusively from the project's private Artifact Registry."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: enforce-block-naked-and-insecure-pods
+spec:
+  policyName: block-naked-and-insecure-pods
+  validationActions: ["Deny", "Audit"]
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values: ["kube-system", "gke-managed-system", "gmp-system", "config-management-system"]

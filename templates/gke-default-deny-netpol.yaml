@@ -1,0 +1,80 @@
+# ==============================================================================
+# GKE Dataplane V2 Default-Deny NetworkPolicy Starter Template
+# Prevents lateral movement (pods.exec pivot) and arbitrary egress exfiltration
+# (reverse shells, pg_dump exfil to internet) inside sensitive namespaces.
+# ==============================================================================
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: core-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+# Allow DNS resolution to kube-dns only
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: core-prod
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+---
+# Example: Allow ONLY specific backend pods to talk to Cloud SQL Private IP (5432)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-db-egress-core-services
+  namespace: core-prod
+spec:
+  podSelector:
+    matchLabels:
+      db-access: "true"
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 10.10.0.5/32 # Replace with exact Cloud SQL Private IP /32
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+# Example: Allow ONLY API Gateway pods to send Ingress traffic to app microservices
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ingress-from-gateway
+  namespace: core-prod
+spec:
+  podSelector:
+    matchLabels:
+      tier: backend
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: api-gateway
+      ports:
+        - protocol: TCP
+          port: 8080

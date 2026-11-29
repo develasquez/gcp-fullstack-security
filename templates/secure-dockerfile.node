@@ -1,0 +1,39 @@
+# syntax=docker/dockerfile:1.7
+# ==============================================================================
+# Hardened Multi-Stage Distroless Non-Root Dockerfile for Node.js on Cloud Run/GKE
+# Security controls:
+# - Multi-stage build (no compilers, git, devDependencies or shells in final image)
+# - Distroless non-root runtime (UID 65532, no bash/sh/curl/wget for post-RCE)
+# - Pinned base image tag (pin to @sha256:... digest in production CI)
+# - Zero secrets baked into layers (use BuildKit --mount=type=secret if private npm)
+# ==============================================================================
+
+# --- Stage 1: Build ---
+FROM node:22-slim AS builder
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+# If private registry auth is required, pass --secret id=npmrc,src=.npmrc (never COPY .npmrc!)
+RUN npm ci
+
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+# Prune devDependencies for minimal runtime surface
+RUN npm prune --omit=dev
+
+# --- Stage 2: Minimal Non-Root Distroless Runtime ---
+FROM gcr.io/distroless/nodejs22-debian12:nonroot AS runtime
+
+ENV NODE_ENV=production
+WORKDIR /app
+
+COPY --from=builder --chown=nonroot:nonroot /app/package.json ./package.json
+COPY --from=builder --chown=nonroot:nonroot /app/node_modules ./node_modules
+COPY --from=builder --chown=nonroot:nonroot /app/dist ./dist
+
+USER nonroot
+EXPOSE 8080
+
+CMD ["dist/index.js"]
