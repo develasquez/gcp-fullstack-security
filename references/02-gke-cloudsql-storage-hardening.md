@@ -1,5 +1,7 @@
 # 02 — GKE, Cloud SQL, Redis & Cloud Storage Hardening
 
+> **[HITL EXECUTION NOTICE]** All mutating `gcloud`, `kubectl`, and SQL commands shown in this reference are **documentation-only remediation examples** and are NEVER executed automatically by any script in `scripts/`. Present exact commands and obtain explicit human approval before modifying live clusters, databases, or buckets.
+
 > **Lesson from real-world GKE intrusions:** Using a stolen default Compute SA token from Cloud Run (GCP public egress IP), an attacker can reach a GKE public Control Plane if `gcpPublicCidrsAccessEnabled` is `true` (even when `masterAuthorizedNetworks` is enabled). From there, they can execute `kubectl exec` (`pods.exec`) inside critical pods (IdP, payments, crypto, core backend, Redis) and deploy ad-hoc ephemeral pods to dump PostgreSQL databases.
 
 ---

@@ -1,5 +1,7 @@
 # 01 — GCP IAM, Trust Boundaries & Perimeter Architecture
 
+> **[HITL EXECUTION NOTICE]** All mutating `gcloud` commands shown in this reference (`update`, `create`, `add-iam-policy-binding`, `remove-iam-policy-binding`) are **documentation-only remediation examples** and are NEVER executed automatically by any script in `scripts/`. Present exact commands, blast radius, and rollback plans and obtain explicit human approval before modifying live GCP resources.
+
 > **Lesson from real-world GCP intrusions:** A single vulnerability in an auxiliary or experimental application (such as an AI agent orchestrator or a demo app) can escalate into a full compromise of business-critical workloads (GKE, IdP, PostgreSQL, Redis, payments) due to three structural flaws: (1) sharing the same GCP project and `default` VPC, (2) running Cloud Run services under `<PROJECT_NUMBER>-compute@developer.gserviceaccount.com` with `roles/editor`, `roles/iam.serviceAccountTokenCreator`, project-wide `roles/secretmanager.secretAccessor`, and `roles/storage.admin`, and (3) exposing Cloud Run publicly with `ingress=all` and `allUsers` without IAP or Cloud Armor.
 
 ---

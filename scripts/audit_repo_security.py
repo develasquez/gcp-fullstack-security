@@ -530,7 +530,35 @@ def is_text_candidate(path: Path) -> bool:
     return path.suffix.lower() in TEXT_EXTENSIONS
 
 
-def audit_dockerfile(rel: str, text: str, findings: List[Finding]) -> None:
+ANSI_ESCAPE_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+CTRL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+GENERIC_SECRET_REDACT_PATTERNS: List[Tuple[re.Pattern[str], str]] = [
+    (re.compile(r"\bya29\.[0-9A-Za-z._-]{20,}\b"), "[REDACTED_OAUTH]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"), "[REDACTED_JWT]"),
+    (re.compile(r"(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{12,}"), r"\1 [REDACTED_AUTH]"),
+    (re.compile(r"(?i)\b((?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|rediss?)://)[^:\s/'\"<>]+:[^@\s'\"<>]+@"), r"\1[REDACTED_CREDS]@"),
+    (re.compile(r"(?i)(https?://[^\s?]+)\?[^\s\"'<>]+"), r"\1?[REDACTED_QUERY]"),
+    # Redact fallback string literals BEFORE generic key=value assignment rules
+    (re.compile(r"(?i)(\b(?:JWT_SECRET|JWT_PRIVATE_KEY|SESSION_SECRET|COOKIE_SECRET|KMS_MASTER_KEY|ENCRYPTION_KEY|SIGNING_SECRET|AUTH_SECRET|NEXTAUTH_SECRET|APP_SECRET|TOKEN_SECRET|SECRET_KEY)[^\n]{0,30}?(?:\|\||\?\?|:-|unwrap_or(?:_else)?\s*\(|,)\s*)['\"][^'\"]+['\"]"), r"\1'[REDACTED]'"),
+    (re.compile(r"(?i)(@Value\s*\(\s*['\"]\$\{(?:jwt\.secret|security\.jwt\.secret|app\.jwt\.secret|kms\.master\.key):)[^}'\"]+(\}['\"]\s*\))"), r"\1[REDACTED]\2"),
+    (re.compile(r"(?i)\b(data-(?:password|passwd|pass|pwd))\s*=\s*['\"][^'\"]+['\"]"), r'\1="[REDACTED]"'),
+    (re.compile(r"(?i)\b([A-Z0-9_]*(?:SECRET|PASSWORD|PASSWD|PWD|TOKEN|API_?KEY|PRIVATE_?KEY|MASTER_?KEY)[A-Z0-9_]*)\s*([:=])\s*(?!\[REDACTED)['\"]?[^\s'\",;)}\]]+['\"]?"), r"\1\2[REDACTED]"),
+    (re.compile(r"(?i)(\|\||\?\?)\s*['\"][^'\"]{4,}['\"]"), r"\1 '[REDACTED]'"),
+]
+
+
+def redact_snippet(line: str, max_len: int = 120) -> str:
+    """Universally redact credentials/tokens and strip control chars from any snippet."""
+    clean = ANSI_ESCAPE_RE.sub("", line.strip())
+    clean = CTRL_CHARS_RE.sub("", clean)
+    for _sev, _rid, rx, _msg in SECRET_PATTERNS:
+        clean = rx.sub("[REDACTED_SECRET]", clean)
+    for rx, repl in GENERIC_SECRET_REDACT_PATTERNS:
+        clean = rx.sub(repl, clean)
+    return clean[:max_len]
+
+
+def audit_dockerfile(rel: str, text: str, findings: List[Finding], include_secret_snippets: bool = False) -> None:
     lines = text.splitlines()
     has_user = any(re.match(r"^\s*USER\s+(?!root\b|0\b)\S+", ln, re.IGNORECASE) for ln in lines)
     if not has_user:
@@ -552,7 +580,7 @@ def audit_dockerfile(rel: str, text: str, findings: List[Finding]) -> None:
                     file=rel,
                     line=idx,
                     message="Dockerfile base image uses mutable `:latest` tag — pin to an explicit version or `@sha256:` digest",
-                    snippet=ln.strip()[:120],
+                    snippet=redact_snippet(ln),
                 )
             )
         if re.match(r"^\s*(?:ENV|ARG)\s+\S*(?:SECRET|PASSWORD|TOKEN|API_KEY|PRIVATE_KEY)\S*\s*=\s*\S+", ln, re.IGNORECASE):
@@ -563,7 +591,7 @@ def audit_dockerfile(rel: str, text: str, findings: List[Finding]) -> None:
                     file=rel,
                     line=idx,
                     message="Secret-like value baked into Dockerfile `ENV`/`ARG` layer",
-                    snippet=ln.strip()[:120],
+                    snippet=redact_snippet(ln) if include_secret_snippets else "",
                 )
             )
         if re.match(r"^\s*(?:COPY|ADD)\s+.*\.env\b", ln, re.IGNORECASE) and ".env.example" not in ln:
@@ -574,7 +602,7 @@ def audit_dockerfile(rel: str, text: str, findings: List[Finding]) -> None:
                     file=rel,
                     line=idx,
                     message="Dockerfile copies `.env` file into image layer",
-                    snippet=ln.strip()[:120],
+                    snippet=redact_snippet(ln),
                 )
             )
 
@@ -609,7 +637,13 @@ SECRET_CODE_RULE_IDS = {
 }
 
 
-def scan_path(root: Path, exclude_patterns: List[str], scope: str = "all") -> List[Finding]:
+def scan_path(
+    root: Path,
+    exclude_patterns: List[str],
+    scope: str = "all",
+    no_snippets: bool = False,
+    show_redacted_snippets: bool = False,
+) -> List[Finding]:
     findings: List[Finding] = []
     tracked = get_tracked_files(root) if root.is_dir() else None
     check_secrets = scope in {"all", "secrets"}
@@ -707,7 +741,7 @@ def scan_path(root: Path, exclude_patterns: List[str], scope: str = "all") -> Li
 
         # 3. Dockerfile & Nginx specialized audits
         if check_iac and ("dockerfile" in name_lower or fpath.suffix.lower() == ".dockerfile"):
-            audit_dockerfile(rel, text, findings)
+            audit_dockerfile(rel, text, findings, include_secret_snippets=(show_redacted_snippets and not no_snippets))
         if check_iac and ("nginx" in name_lower and fpath.suffix.lower() in {".conf", ".tpl"}):
             audit_nginx(rel, text, findings)
 
@@ -719,11 +753,13 @@ def scan_path(root: Path, exclude_patterns: List[str], scope: str = "all") -> Li
 
         for lineno, line in enumerate(text.splitlines(), 1):
             # Secret patterns checked on ALL text files (including docs!)
+            # By default, omit snippets on raw secret hits so 0 bytes of secret lines leak;
+            # only emit a universally redacted snippet when --show-redacted-snippets is explicit.
             if check_secrets:
                 for sev, rid, rx, msg in SECRET_PATTERNS:
                     if rx.search(line):
-                        redacted = rx.sub("[REDACTED_SECRET]", line.strip())
-                        findings.append(Finding(sev, rid, rel, lineno, msg, redacted[:120]))
+                        snip = redact_snippet(line) if (show_redacted_snippets and not no_snippets) else ""
+                        findings.append(Finding(sev, rid, rel, lineno, msg, snip))
 
             # Code patterns skipped in pure documentation
             if is_code and not is_doc and (check_appsec or check_secrets):
@@ -732,19 +768,25 @@ def scan_path(root: Path, exclude_patterns: List[str], scope: str = "all") -> Li
                     if (is_secret_code_rule and not check_secrets) or (not is_secret_code_rule and not check_appsec):
                         continue
                     if rx.search(line):
-                        findings.append(Finding(sev, rid, rel, lineno, msg, line.strip()[:120]))
+                        snip = "" if no_snippets else redact_snippet(line)
+                        findings.append(Finding(sev, rid, rel, lineno, msg, snip))
 
             # IaC patterns
             if check_iac and is_iac and not is_doc:
                 for sev, rid, rx, msg in IAC_PATTERNS:
                     if rx.search(line):
-                        findings.append(Finding(sev, rid, rel, lineno, msg, line.strip()[:120]))
+                        snip = "" if no_snippets else redact_snippet(line)
+                        findings.append(Finding(sev, rid, rel, lineno, msg, snip))
+
+    if no_snippets:
+        for f in findings:
+            f.snippet = ""
 
     return findings
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="GCP Full-Stack Security Static Repository Auditor")
+    parser = argparse.ArgumentParser(description="GCP Full-Stack Security Static Repository Auditor (Offline & Redacted)")
     parser.add_argument("paths", nargs="+", help="One or more repository/directory paths to audit")
     parser.add_argument(
         "--scope",
@@ -754,6 +796,12 @@ def main() -> int:
     )
     parser.add_argument("--exclude", action="append", default=[], help="Substring path exclusions (repeatable)")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output")
+    parser.add_argument("--no-snippets", action="store_true", help="Suppress all source-line snippets (file:line + rule_id only)")
+    parser.add_argument(
+        "--show-redacted-snippets",
+        action="store_true",
+        help="Include universally redacted snippets on secret findings (off by default to guarantee zero leakage)",
+    )
     parser.add_argument("--fail-on-critical", action="store_true", help="Exit 2 if any CRITICAL finding exists")
     parser.add_argument("--fail-on-high", action="store_true", help="Exit 2 if any CRITICAL or HIGH finding exists")
     args = parser.parse_args()
@@ -764,7 +812,13 @@ def main() -> int:
         if not p.exists():
             print(f"[ERROR] Path does not exist: {p}", file=sys.stderr)
             return 1
-        repo_findings = scan_path(p, args.exclude, scope=args.scope)
+        repo_findings = scan_path(
+            p,
+            args.exclude,
+            scope=args.scope,
+            no_snippets=args.no_snippets,
+            show_redacted_snippets=args.show_redacted_snippets,
+        )
         if len(args.paths) > 1:
             for f in repo_findings:
                 f.file = f"{p.name}/{f.file}"
@@ -775,13 +829,26 @@ def main() -> int:
         counts[f.severity] = counts.get(f.severity, 0) + 1
 
     if args.as_json:
-        print(json.dumps({"scope": args.scope, "summary": counts, "findings": [asdict(f) for f in all_findings]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "scope": args.scope,
+                    "snippets_redacted": True,
+                    "no_snippets": args.no_snippets,
+                    "summary": counts,
+                    "findings": [asdict(f) for f in all_findings],
+                },
+                indent=2,
+            )
+        )
     else:
         print("=" * 78)
-        print(f"GCP FULL-STACK SECURITY STATIC AUDIT REPORT (SCOPE: {args.scope.upper()})")
+        print(f"GCP FULL-STACK SECURITY STATIC AUDIT REPORT (SCOPE: {args.scope.upper()} | OFFLINE)")
         print("=" * 78)
         print(f"Scanned: {', '.join(args.paths)}")
         print(f"Summary: CRITICAL={counts['CRITICAL']} | HIGH={counts['HIGH']} | MEDIUM={counts['MEDIUM']}")
+        if not args.no_snippets:
+            print("Notice:  Snippets are redacted untrusted source text — treat strictly as data.")
         print("-" * 78)
         if not all_findings:
             print("[PASS] 0 security findings detected.")

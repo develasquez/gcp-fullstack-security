@@ -1,5 +1,7 @@
 # 07 — Logging, Threat Detection & Mandiant-Grade Incident Response
 
+> **[HITL & UNTRUSTED-TELEMETRY NOTICE]** All `gcloud logging read` queries in `scripts/gcp-sec.sh forensics` are **strictly read-only**, strip URL query strings, redact secrets/tokens, and frame outputs as **UNTRUSTED DATA** (defense against indirect prompt injection). All containment, deletion, and secret-rotation steps in Section 4 are **human-approved runbook actions** and are NEVER auto-executed by scripts.
+
 > **Lesson from real-world cloud observability gaps:** A complete multi-stage intrusion (credential exfiltration via `/api/secrets?reveal=true`, sandbox RCE, Metadata token theft, `GenerateAccessToken` SA impersonation, `pods.exec` in critical GKE pods, GCS writes, and ad-hoc SQL dump pods) can go completely unnoticed until a retrospective forensic audit when real-time alerts on high-fidelity cloud signals are missing.
 
 ---

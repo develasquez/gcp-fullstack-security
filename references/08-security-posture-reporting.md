@@ -25,6 +25,8 @@ The agent **MUST generate and deliver** the `.md` report in either of these two 
 - **Zero-Leak Reporting Rule (TLP:AMBER)**:
   - **NEVER** include raw secret values, API Keys, passwords, JWT/OAuth tokens, PEM private keys, or real user/patient PII/PHI inside the report.
   - Record only resource names, non-sensitive IDs/UUIDs, aggregate counts, truncated fingerprints, and redacted snippets (`[REDACTED]`).
+  - Run `gcp-sec.sh report` (which defaults to `--no-snippets` for static scans) and pass `--anonymize` whenever the report may be shared in external tickets, chats, or stakeholder reviews.
+  - After generating the `.md` report, self-scan the generated report with `gcp-sec.sh scan-secrets <report.md> --fail-on-critical` to verify **0 credential patterns** exist in the final file.
 
 ---
 

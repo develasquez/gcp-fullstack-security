@@ -12,9 +12,27 @@ It covers the entire cloud application lifecycle on GCP across **Node.js/TypeScr
 # Install via skills CLI (works with Antigravity, Claude Code, Codex, Cursor, etc.)
 npx skills add develasquez/gcp-fullstack-security
 
-# Or clone directly into your agent skills directory
+# Recommended for teams/enterprise: clone and pin to a verified release tag or commit SHA
 git clone https://github.com/develasquez/gcp-fullstack-security.git ~/.agents/skills/gcp-fullstack-security
+cd ~/.agents/skills/gcp-fullstack-security
+git checkout v1.4.0
+shasum -a 256 -c SHA256SUMS
 ```
+
+---
+
+## Security Model, Transparency & Offline Mode
+
+> **Full transparency manifest:** See [`SECURITY.md`](./SECURITY.md) and the automated safety proof suite [`tests/test_skill_safety.py`](./tests/test_skill_safety.py).
+
+- **100% Read-Only Scripts:** Every executable script in `scripts/` is strictly read-only. Zero mutating `gcloud`/`kubectl`/`terraform` verbs, zero remote code downloads (`curl|sh`, `wget`), zero dynamic Python heredocs, zero `eval`, and **zero calls to `gcloud secrets versions access`**.
+- **Mandatory Human-in-the-Loop (HITL):** Remediation commands in `references/` and `checklists/` are reference proposals only—never auto-executed. Agents must present the exact command, blast radius, and rollback plan and obtain explicit human approval before making any state change.
+- **Zero Credential Leakage:** Static scans omit raw source snippets on secret findings by default and universally redact secrets, passwords, JWTs, OAuth tokens, and DB URIs across every rule category. Pass `--no-snippets` (on `scan-*`) or `--anonymize` (on `audit-*` / `report`) for safe sharing in tickets or chats. Forensic Cloud Logging strips URL query strings and frames output as untrusted data to defend against indirect prompt injection.
+- **100% Offline / Static-Only Mode:** You can run `scan-repo`, `scan-secrets`, `scan-appsec`, and `scan-iac` plus all guides, checklists, and templates with **zero `gcloud` credentials and zero network access**:
+  ```bash
+  bash scripts/gcp-sec.sh scan-repo /path/to/repo --no-snippets --fail-on-critical
+  ```
+- **Least-Privilege Live Auditor IAM:** When running live `audit-*` or `forensics`, authenticate with a **read-only identity** (`roles/iam.securityReviewer`, `logging.viewer`, `run.viewer`, `container.viewer`, `cloudsql.viewer`, `compute.viewer`, `secretmanager.viewer`, `storage.legacyBucketReader`) — never `Owner` or `Editor`. Only run `probe-edge` (strictly `HEAD`-only, SSRF-guarded) against domains you own or have written authorization to audit.
 
 ---
 
@@ -23,7 +41,9 @@ git clone https://github.com/develasquez/gcp-fullstack-security.git ~/.agents/sk
 ```text
 gcp-fullstack-security/
 ├── README.md                                       # This manual: subcommands, what is reviewed, why, how to validate & mitigate
-├── SKILL.md                                        # Operational skill definition, 14 subcommands, and 15 Non-Negotiable Invariants
+├── SECURITY.md                                     # Trust, permissions, capabilities manifest, HITL & least-privilege auditor guide
+├── SHA256SUMS                                      # SHA-256 integrity checksums for all executable scripts
+├── SKILL.md                                        # Operational skill definition, safety guardrails, 14 subcommands & 15 Invariants
 ├── references/                                     # 9 deep technical guides (Progressive Disclosure)
 │   ├── 01-gcp-iam-perimeter-architecture.md        # Trust boundaries, IAM, Cloud Run, LB, IAP, Cloud Armor, Admin Planes
 │   ├── 02-gke-cloudsql-storage-hardening.md        # GKE, Binary Authz, anti-LOTL, NetPols, Cloud SQL, Redis, GCS
@@ -53,10 +73,14 @@ gcp-fullstack-security/
 │   ├── gke-default-deny-netpol.yaml
 │   ├── k8s-block-naked-pods-vap.yaml
 │   └── security-posture-report-template.md
-└── scripts/                                        # Zero-dependency executable security auditors & unified CLI
-    ├── gcp-sec.sh                                  # Unified subcommand dispatcher (14 targeted analysis subcommands)
-    ├── audit_repo_security.py                      # Static scanner for code, secrets, AppSec, Docker, Nginx, K8s & Terraform
-    └── audit_gcp_posture.sh                        # Live strictly read-only GCP security posture auditor
+├── scripts/                                        # Zero-dependency, 100% read-only security auditors & unified CLI
+│   ├── gcp-sec.sh                                  # Unified subcommand dispatcher (14 targeted analysis subcommands)
+│   ├── audit_repo_security.py                      # Offline static scanner (redacted outputs, --no-snippets)
+│   ├── audit_gcp_posture.py                        # Pure static Python live read-only GCP auditor (allowlisted gcloud, --anonymize)
+│   ├── audit_gcp_posture.sh                        # Thin backward-compatible wrapper invoking audit_gcp_posture.py
+│   └── sanitize_untrusted_output.py                # Query-stripper, token redactor & untrusted-data framer for forensics
+└── tests/
+    └── test_skill_safety.py                        # Automated CI safety proof suite (read-only, zero-leakage, SSRF guard)
 ```
 
 ---
@@ -451,9 +475,9 @@ Every review aspect below documents **What is reviewed**, **Why it matters (atta
 
 ---
 
-## 6. Live Read-Only GCP Checks in `scripts/audit_gcp_posture.sh`
+## 6. Live Read-Only GCP Checks in `scripts/audit_gcp_posture.py`
 
-*(100% read-only execution; modifies zero GCP resources and exits with code `2` if any `CRITICAL` finding is detected.)*
+*(100% read-only static Python execution with an explicit read-only `gcloud` allowlist; modifies zero GCP resources, supports `--anonymize` and `--json`, and exits with code `2` if any `CRITICAL` finding is detected.)*
 
 | Subcommand / `--scope` | Check IDs | Severity | What It Validates Live | Direct Mitigation |
 |---|---|---|---|---|
